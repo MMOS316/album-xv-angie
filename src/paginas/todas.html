@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  @include('head')
+  <link rel="stylesheet" href="css/album.css">
+  <link rel="stylesheet" href="css/todas.css">
+  <link rel="stylesheet" href="css/visor.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <title>Todas las fotos</title>
+</head>
+<body class="todas">
+  <main class="columna">
+    <!-- 05B · Todas las fotos -->
+    <header class="todas__cab">
+      @include('idioma')
+      <p class="cab-album__titulo" data-i18n="tituloXV">MIS XV AÑOS</p>
+      <h1 class="cab-album__nombre" data-ev="nombre">&nbsp;</h1>
+      @include('musica')
+      <a class="todas__volver" href="album.html" data-link="album.html" data-i18n="volver">Volver</a>
+      <h2 class="todas__titulo" data-i18n="todasTitulo">Todas las fotos</h2>
+      <p class="todas__sub" id="todasSub"></p>
+    </header>
+
+    <!-- La foto principal de la quinceañera (se elige en el panel) -->
+    <button type="button" class="principal oculto" id="principal">
+      <span class="principal__aro"><img id="principalImg" alt=""></span>
+    </button>
+    <!-- Las demás fotos, al azar -->
+    <div class="cuadricula" id="cuadricula"></div>
+    <p class="todas__vacio oculto" id="todasVacio" data-i18n="sinFotos">Todavía no hay fotos en el álbum</p>
+
+    <footer class="todas__cierre">
+      <p class="todas__frase" data-i18n="nocheRecordar">Una noche para recordar</p>
+      <p class="todas__fecha" data-ev="fecha">&nbsp;</p>
+    </footer>
+    <div class="aviso-error oculto" id="aviso"></div>
+  </main>
+
+  @include('visor')
+  @include('toast')
+  @include('scripts-base')
+  <script src="js/reacciones.js"></script>
+  <script src="js/visor.js"></script>
+  <script src="js/musica.js"></script>
+  <script src="js/todas.js"></script>
+</body>
+</html>

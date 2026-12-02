@@ -1,0 +1,97 @@
+/* =========================================================
+   ÁLBUM · pantallas 04 (revelando) y 05 (revelado)
+   Solo lectura: nadie puede editar textos, fechas ni horas.
+   ========================================================= */
+body.album { background: var(--album-fondo); }
+.album .columna { max-width: 760px; padding: 0 16px 40px; }
+
+/* ---------- Cabecera chica ---------- */
+.cab-album { position: relative; height: 96px; }
+.cab-album .idioma { right: 0; }
+.cab-album__titulo { position: absolute; left: 8px; top: 22px; margin: 0; font: 700 10px var(--f-dm); letter-spacing: 1px; color: var(--suave); }
+.cab-album__nombre { position: absolute; left: 8px; top: 34px; margin: 0; font: italic 400 34px var(--f-serif); color: var(--tinta); }
+.cab-album__subir {
+  position: absolute; right: 2px; top: 54px; width: 38px; height: 36px; border-radius: 12px;
+  display: grid; place-items: center; background: var(--teal); color: #fff; text-decoration: none;
+  font: 700 26px/1 var(--f-texto);
+}
+
+/* ---------- Frases (dedicatoria + mensajes de invitados) ---------- */
+.frases { position: relative; min-height: 112px; padding: 16px 20px 40px 48px; border-radius: 10px; background: var(--dedicatoria); }
+.frases__comilla { position: absolute; left: 14px; top: 2px; font: 700 46px var(--f-texto); color: var(--teal); }
+.frases__texto { margin: 0; font: 700 22px/1.05 var(--f-mano); color: var(--tinta); transition: opacity .4s; }
+.frases__texto.largo { font-size: 19px; }
+.frases__autor { margin: 8px 0 0; font: 700 11px var(--f-dm); color: var(--teal); transition: opacity .4s; }
+.frases.cambia .frases__texto, .frases.cambia .frases__autor { opacity: 0; }
+.frases__nav { position: absolute; right: 14px; bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.frases__btn { width: 34px; height: 34px; padding: 0; border: 0; border-radius: 17px; background: var(--album-fondo); cursor: pointer; font: 700 16px/34px var(--f-texto); color: var(--tinta); }
+.frases__num { font: 700 10px var(--f-dm); color: var(--tinta); }
+
+/* ---------- Barra de herramientas ---------- */
+.herramientas { margin: 16px 4px 0; }
+.herramientas__pista { margin: 0 0 12px; font: 400 12px var(--f-dm); color: var(--suave); }
+.herramientas__btns { display: flex; gap: 8px; }
+.chip { flex: 1; min-width: 0; height: 40px; padding: 0 8px; border: 0; border-radius: 7px; background: var(--chip); cursor: pointer; font: 400 12.5px var(--f-dm); color: var(--tinta); }
+.chip.activo { background: var(--teal); color: #fff; }
+
+/* ---------- Tablero de polaroids ---------- */
+.tablero {
+  position: relative; margin-top: 22px; min-height: 580px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, #e0f2f3, #bfdde1); transition: height .6s ease;
+}
+.polaroid {
+  position: absolute; left: 0; top: 0; width: var(--pw, 150px); height: calc(var(--pw, 150px) * 1.4); margin: 0;
+  background: var(--papel); border-radius: 2px; cursor: grab; touch-action: none;
+  user-select: none; -webkit-user-select: none; will-change: transform;
+  filter: drop-shadow(0 10px 9px var(--sombra-foto));
+}
+.polaroid.anim { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.polaroid.arrastrando { cursor: grabbing; filter: drop-shadow(0 18px 18px rgba(6, 63, 72, .28)); }
+.polaroid.sale { transition: transform .45s ease-in, opacity .45s; opacity: 0; }
+.polaroid__foto { position: absolute; left: 6%; top: 4.3%; width: 88%; aspect-ratio: 1; object-fit: cover; background: #d8eff1; pointer-events: none; }
+.polaroid__play { position: absolute; left: 6%; top: 4.3%; width: 88%; aspect-ratio: 1; display: grid; place-items: center; color: #fff; font-size: 30px; text-shadow: 0 2px 10px rgba(0, 0, 0, .5); pointer-events: none; }
+.polaroid__reac {
+  position: absolute; left: 6%; top: 54.8%; height: 20px; min-width: 54.7%; padding: 0 8px;
+  display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  background: rgba(255, 255, 255, .95); font: 400 10px var(--f-dm); color: var(--tinta); white-space: nowrap;
+}
+.polaroid__reac:empty { display: none; }
+.polaroid__pie { position: absolute; left: 4px; right: 4px; top: 69.5%; margin: 0; text-align: center; font: 700 calc(var(--pw, 150px) * .12) var(--f-mano); color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.polaroid__linea { position: absolute; left: 8px; right: 8px; top: 89.5%; margin: 0; font: 400 10px var(--f-dm); letter-spacing: .06em; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.polaroid__cinta { position: absolute; left: 50%; top: -10px; width: 62px; height: 20px; margin-left: -31px; background: rgba(216, 184, 127, .85); }
+.polaroid__lugar { position: absolute; top: -12px; left: -8px; padding: 3px 8px; border-radius: 4px; background: var(--teal); color: #fff; font: 700 10px var(--f-dm); transform: rotate(-6deg); }
+
+.tablero__vacio { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; font: 600 28px/1.1 var(--f-titulo); color: var(--tinta); }
+.tablero__vacio small { display: block; margin-top: 8px; font: 400 13px var(--f-dm); color: var(--suave); }
+
+.ver-mas {
+  border: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 230px; height: 52px; margin: 34px auto 0; border-radius: 10px;
+  background: var(--teal); color: #fff; text-decoration: none; font: 700 14px var(--f-texto);
+}
+.ver-mas img { width: 24px; height: 24px; }
+.album__total { margin: 14px 0 0; text-align: center; font: 400 11.5px var(--f-dm); color: var(--suave); }
+
+/* ---------- 04 · Revelando ---------- */
+.revelando {
+  margin-top: 24px; min-height: 560px; padding: 70px 24px; border-radius: 12px; text-align: center;
+  background: linear-gradient(180deg, #064c56, #09a9b5); border: 6px solid #8dced4;
+}
+.revelando__titulo { margin: 0; font: 600 32px/36px var(--f-titulo); color: #fff; white-space: pre-line; }
+.revelando__reloj { margin: 28px 0 0; font: italic 400 54px var(--f-serif); color: #c6eff1; font-variant-numeric: tabular-nums; }
+.revelando__texto { max-width: 302px; margin: 24px auto 0; font: 400 14px var(--f-dm); color: #eafbfc; }
+
+@media (min-width: 640px) {
+  .tablero { --pw: 170px; }
+}
+
+/* Barra bajo la cabecera: Volver y música */
+.album__barra { position: relative; height: 48px; margin-top: 4px; }
+.album__barra .album__volver { top: 6px; }
+.album__barra .musica { right: 0; top: 0; }
+.album__btnAlbum { margin: 14px 4px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid.anim, .polaroid.sale { transition: none; }
+}

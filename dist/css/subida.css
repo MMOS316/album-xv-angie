@@ -1,0 +1,58 @@
+/* =========================================================
+   SUBIDA · pantalla 02A / 02B (elevador con la cámara o el álbum)
+   Medidas y tiempos del diseño: carril 82×190, cabina 60×60, recorrido 106 px,
+   barra de 174 px, flash blanco al 100 %.
+   ========================================================= */
+.subida { position: relative; height: 500px; padding: 0; overflow: hidden; }
+
+.subida__opciones { position: absolute; left: 20px; right: 20px; top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.subida__opcion {
+  position: relative; height: 82px; border-radius: 8px; border: 1px solid var(--borde); background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 7px;
+}
+.subida__opcion.elegida { background: #d8eff1; border: 1.5px solid var(--teal); }
+.subida__opcion img { width: 32px; height: 32px; object-fit: contain; }
+.subida__opcion span { margin-top: 13px; font: 700 12px var(--f-texto); color: var(--tinta); }
+
+.subida__titulo { position: absolute; left: 20px; right: 20px; top: 120px; margin: 0; text-align: center; font: 600 30px var(--f-titulo); }
+.subida__origen { position: absolute; left: 20px; right: 20px; top: 160px; margin: 0; text-align: center; font: 400 12px var(--f-dm); color: var(--suave); }
+
+.elevador { position: absolute; left: 70px; top: 192px; width: 82px; height: 190px; background: var(--campo); border: 1px solid var(--borde); border-radius: 12px; }
+.elevador__cabina {
+  position: absolute; left: 10px; top: 117px; width: 60px; height: 60px;
+  display: grid; place-items: center; background: #fff; border: 1px solid #8dced4; border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(6, 63, 72, .13);
+  transform: translateY(calc(var(--avance, 0) * -106px));
+  transition: transform .9s cubic-bezier(.45, 0, .55, 1);
+}
+.elevador__cabina img { width: 48px; height: 48px; object-fit: contain; }
+
+.escala { position: absolute; left: 28px; width: 30px; margin: 0; text-align: right; font: 400 10px var(--f-dm); color: var(--suave); }
+.escala--100 { top: 197px; } .escala--50 { top: 283px; } .escala--0 { top: 369px; }
+
+.recorrido { position: absolute; left: 158px; top: 200px; width: 4px; height: 174px; border-radius: 2px; background: #d8e9eb; overflow: hidden; }
+.recorrido__progreso {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 174px; border-radius: 2px; background: var(--teal);
+  transform-origin: bottom; transform: scaleY(var(--avance, 0));
+  transition: transform .9s cubic-bezier(.45, 0, .55, 1);
+}
+
+.subida__porcentaje { position: absolute; left: 199px; top: 247px; margin: 0; font: italic 400 43px var(--f-serif); color: var(--teal); }
+.subida__completado { position: absolute; left: 203px; top: 304px; margin: 0; font: 400 12px var(--f-dm); color: var(--suave); }
+.subida__estado { position: absolute; left: 20px; right: 20px; top: 401px; margin: 0; text-align: center; font: 400 14px var(--f-dm); }
+
+.subida__archivo { position: absolute; left: 20px; right: 20px; top: 440px; height: 40px; border-radius: 7px; background: var(--campo); }
+.subida__archivo img, .subida__archivo .subida__mini-video { position: absolute; left: 6px; top: 5px; width: 30px; height: 30px; border-radius: 3px; object-fit: cover; }
+.subida__mini-video { display: grid; place-items: center; background: #d8eff1; font: 700 8px var(--f-texto); color: var(--teal); }
+.subida__archivo-nombre { position: absolute; left: 46px; right: 10px; top: 4px; margin: 0; font: 400 12px var(--f-dm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.subida__archivo-num { position: absolute; left: 46px; top: 22px; margin: 0; font: 400 10px var(--f-dm); color: var(--suave); }
+
+/* Flash fotográfico al llegar al 100 % */
+.flash { position: fixed; inset: 0; z-index: 50; background: #fff; opacity: 0; pointer-events: none; }
+.flash.dispara { animation: flash .75s ease-out; }
+@keyframes flash { 0% { opacity: 0; } 8% { opacity: 1; } 30% { opacity: .85; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .elevador__cabina, .recorrido__progreso { transition: none; }
+  .flash.dispara { animation: none; }
+}

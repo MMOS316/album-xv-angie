@@ -1,0 +1,108 @@
+/* =========================================================
+   BASE · colores, letras y piezas que comparten todas las páginas
+   Valores tomados del diseño en Figma (Álbum de fiesta)
+   ========================================================= */
+:root {
+  --teal: #078792;          /* botones y acentos */
+  --teal-osc: #063f48;      /* arriba del degradado y visor */
+  --tinta: #124d54;         /* texto sobre blanco */
+  --suave: #52757a;         /* texto secundario */
+  --campo: #eaf4f4;         /* fondo de campos */
+  --borde: #bcd9dc;         /* borde de campos */
+  --borde-tarjeta: rgba(156, 215, 222, .6);
+  --claro: #f3fcfc;         /* texto sobre turquesa */
+  --claro-sub: #bfe8eb;
+  --linea: #b7e8eb;
+  --album-fondo: #e9f7f8;
+  --dedicatoria: #d5ecee;
+  --chip: #d6ecef;
+  --papel: #fffdfb;
+  --sombra-foto: rgba(6, 63, 72, .19);
+
+  --f-serif: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --f-titulo: 'Cormorant Garamond', Georgia, serif;
+  --f-texto: 'Montserrat', system-ui, sans-serif;
+  --f-dm: 'DM Sans', system-ui, sans-serif;
+  --f-mano: 'Caveat', 'Comic Sans MS', cursive;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  font-family: var(--f-texto);
+  color: var(--tinta);
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+.oculto { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Columna del ancho del diseño (390) centrada en pantallas grandes */
+.columna { position: relative; width: 100%; max-width: 430px; margin: 0 auto; padding: 0 18px 40px; }
+
+/* ---------- Selector de idioma ---------- */
+.idioma {
+  position: absolute; top: 14px; right: 16px; z-index: 5;
+  display: flex; gap: 2px; width: 178px; height: 38px; padding: 3px;
+  background: #fff; border: 1px solid #a3ced2; border-radius: 7px;
+}
+.idioma__op {
+  flex: 1; height: 30px; border: 0; border-radius: 4px; cursor: pointer;
+  background: #fff; color: var(--tinta);
+  font: 600 12px var(--f-texto);
+}
+.idioma__op.activo { background: var(--teal); color: #fff; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  position: relative; background: #fff; border: 1px solid var(--borde-tarjeta);
+  border-radius: 10px; padding: 20px; margin-top: 20px;
+}
+.tarjeta--grande { border: 0; border-radius: 12px; }
+.tarjeta__titulo { margin: 0; font: 600 32px/1.06 var(--f-titulo); color: var(--tinta); }
+.tarjeta__sub { margin: 6px 0 0; font: 400 13px/17px var(--f-texto); color: var(--tinta); }
+
+/* ---------- Campos ---------- */
+.etiqueta { display: block; margin: 0 0 8px; font: 600 11px var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta); }
+.campo {
+  width: 100%; height: 50px; padding: 0 15px;
+  background: var(--campo); border: 1px solid var(--borde); border-radius: 6px;
+  font: 400 16px var(--f-texto); color: var(--tinta);
+}
+.campo::placeholder { color: var(--suave); opacity: 1; }
+.campo:focus { outline: 2px solid var(--teal); outline-offset: 0; border-color: transparent; }
+textarea.campo { height: 116px; padding: 14px 15px; resize: vertical; line-height: 20px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 48px; border-radius: 8px; cursor: pointer; text-decoration: none;
+  font: 700 14px var(--f-texto); border: 1.5px solid transparent;
+  transition: transform .15s, opacity .2s;
+}
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .55; cursor: default; }
+.btn--teal { background: var(--teal); color: #fff; }
+.btn--claro { background: #fff; color: var(--tinta); border-color: #8dced4; }
+.fila-btns { display: flex; gap: 10px; }
+.fila-btns .btn--corto { flex: 0 0 120px; }
+
+/* ---------- Aviso flotante ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 30px; z-index: 60;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  min-width: 210px; max-width: 90vw; padding: 11px 18px; text-align: center;
+  background: #fff; border: 1px solid #9cd7de; border-radius: 8px;
+  font: 400 13px var(--f-texto); color: var(--tinta);
+  box-shadow: 0 6px 18px rgba(6, 63, 72, .18); transition: .3s;
+}
+.toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Avisos de error ---------- */
+.aviso-error { margin-top: 20px; padding: 14px 16px; border-radius: 10px; background: #fff; color: #8a2433; font: 400 14px/1.5 var(--f-texto); }
+
+/* Anillo de foco solo al navegar con teclado (no al tocar) */
+:focus:not(:focus-visible) { outline: none; }
+button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }

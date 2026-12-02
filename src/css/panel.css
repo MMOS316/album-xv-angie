@@ -1,0 +1,61 @@
+/* =========================================================
+   PANEL DE LA FESTEJADA · pantalla 08
+   ========================================================= */
+body.panel { background: #073e44; color: #fff; }
+.panel .contenedor { max-width: 1200px; margin: 0 auto; padding: 40px 24px 60px; }
+.panel h1 { margin: 0; font: italic 400 48px var(--f-serif); color: #fff; }
+.panel__sub { margin: 6px 0 22px; font: 400 13px var(--f-texto); color: rgba(255, 255, 255, .7); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.stat b { display: block; font: 700 28px var(--f-texto); color: #33c1b9; }
+.stat span { font: 400 12px var(--f-texto); color: rgba(255, 255, 255, .7); }
+
+.panel__acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.panel__accion { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 19px; border: 1px solid rgba(255, 255, 255, .2); background: none; color: #fff; text-decoration: none; cursor: pointer; font: 600 13px var(--f-texto); }
+
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.pestana { height: 34px; padding: 0 16px; border: 0; border-radius: 17px; background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; font: 400 13px var(--f-texto); }
+.pestana.activa { background: #09a9b5; color: #073e44; font-weight: 700; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+.pfoto { position: relative; overflow: hidden; border-radius: 12px; background: rgba(255, 255, 255, .05); }
+.pfoto__img { width: 100%; aspect-ratio: 1; object-fit: cover; background: rgba(255, 255, 255, .06); cursor: zoom-in; }
+.pfoto.oculta .pfoto__img { opacity: .25; filter: grayscale(1); }
+.pfoto__chip { position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 11px; font: 700 10.5px var(--f-texto); }
+.pfoto__chip--pendiente { background: #b8860b; color: #000; }
+.pfoto__chip--oculta { background: #7a2333; color: #fff; }
+.pfoto__video { position: absolute; top: 8px; right: 8px; padding: 3px 9px; border-radius: 11px; background: rgba(0, 0, 0, .6); color: #fff; font: 700 10.5px var(--f-texto); text-decoration: none; }
+.pfoto__info { padding: 10px; font: 400 11.5px/1.4 var(--f-texto); }
+.pfoto__pie { font-style: italic; color: rgba(255, 255, 255, .9); }
+.pfoto__meta, .pfoto__reac { color: rgba(255, 255, 255, .6); }
+.pfoto__btns { display: flex; gap: 6px; padding: 0 10px 10px; }
+.pbtn { flex: 1; height: 34px; border: 0; border-radius: 8px; cursor: pointer; font: 700 12px var(--f-texto); color: #fff; }
+.pbtn--ocultar { background: #7a2333; }
+.pbtn--mostrar { background: #2f7a4a; }
+.pbtn--principal { background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
+.pbtn--principal.activa { background: #f5c542; border-color: #f5c542; color: #3a2a00; }
+.pfoto.es-principal { outline: 3px solid #f5c542; outline-offset: -3px; }
+.pfoto__chip--principal { left: auto; right: 8px; background: #f5c542; color: #3a2a00; }
+
+.mensaje { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 10px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.mensaje.oculta { opacity: .45; }
+.mensaje__cuerpo { flex: 1; }
+.mensaje__texto { margin: 0 0 6px; white-space: pre-wrap; line-height: 1.5; }
+.mensaje__meta { font: 400 12px var(--f-texto); color: rgba(255, 255, 255, .6); }
+.panel__vacio { padding: 30px; text-align: center; color: rgba(255, 255, 255, .6); }
+
+.login { max-width: 340px; margin: 14vh auto 0; text-align: center; }
+.login .campo { margin: 18px 0 10px; text-align: center; }
+.login__error { min-height: 18px; color: #ff9aa5; font: 400 13px var(--f-texto); }
+
+.zoom { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: rgba(0, 0, 0, .9); cursor: zoom-out; }
+.zoom img { max-width: 96vw; max-height: 92vh; }
+.mensaje .pbtn { flex: 0 0 110px; }
+.interruptor { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); cursor: pointer; font: 400 14px var(--f-texto); }
+.interruptor input { position: absolute; opacity: 0; }
+.interruptor__pista { position: relative; flex: 0 0 44px; height: 24px; border-radius: 12px; background: rgba(255, 255, 255, .25); transition: background .2s; }
+.interruptor__pista::after { content: ''; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.interruptor input:checked + .interruptor__pista { background: #09a9b5; }
+.interruptor input:checked + .interruptor__pista::after { transform: translateX(20px); }
+.interruptor input:focus-visible + .interruptor__pista { outline: 2px solid #fff; outline-offset: 2px; }

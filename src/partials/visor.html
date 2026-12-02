@@ -1,0 +1,24 @@
+<div class="visor oculto" id="visor" role="dialog" aria-modal="true" aria-labelledby="visorTitulo">
+  <div class="visor__fondo" id="visorFondo"></div>
+  <div class="visor__velo"></div>
+  <div class="visor__columna">
+    @include('idioma')
+    <h2 class="visor__titulo" id="visorTitulo" data-i18n="visorTitulo">El álbum</h2>
+    <span class="visor__contador" id="visorContador"></span>
+    <div class="visor__escena" id="visorEscena">
+      <div class="visor__papel" aria-hidden="true"></div>
+      <figure class="visor__hoja">
+        <div class="visor__foto"><img id="visorImg" alt=""><span class="visor__play oculto" id="visorPlay">▶</span></div>
+        <figcaption>
+          <p class="visor__pie" id="visorPie"></p>
+          <p class="visor__por" id="visorPor"></p>
+        </figcaption>
+      </figure>
+      <img class="visor__flor" src="img/lirio.svg" width="170" height="217" alt="" aria-hidden="true">
+    </div>
+    <div class="visor__reacciones" id="visorReac"></div>
+    <div class="visor__acciones">
+      <button type="button" class="visor__btn visor__btn--teal" id="visorCerrar" data-i18n="cerrar">Cerrar</button>
+    </div>
+  </div>
+</div>

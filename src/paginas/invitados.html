@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  @include('head')
+  <link rel="stylesheet" href="css/invitados.css">
+  <link rel="stylesheet" href="css/subida.css">
+  <link rel="stylesheet" href="css/libro.css">
+  <title>Comparte tus fotos</title>
+</head>
+<body class="invitados">
+  <main class="columna">
+    @include('cabecera-fiesta')
+
+    <div class="aviso-error oculto" id="aviso"></div>
+
+    <!-- 01 · Inicio -->
+    <section class="tarjeta inicio" id="pasoInicio">
+      <label class="etiqueta" for="invitado" data-i18n="tuNombre">Tu nombre (opcional)</label>
+      <input class="campo" type="text" id="invitado" maxlength="40" autocomplete="name" data-i18n-ph="tuNombrePh" placeholder="Ej. Tía Lupe">
+      <div class="inicio__opciones">
+        <button type="button" class="opcion opcion--teal" id="bCamara"><span class="opcion__icono"><img src="img/camara.svg" width="30" height="23" alt=""></span><span data-i18n="tomarFoto">Tomar foto</span></button>
+        <button type="button" class="opcion" id="bGaleria"><span class="opcion__icono"><img src="img/galeria.svg" width="26" height="26" alt=""></span><span data-i18n="subirGaleria">Subir de mi galería</span></button>
+      </div>
+      <input type="file" id="fCamara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fGaleria" accept="image/*,video/*" multiple hidden>
+    </section>
+
+    @include('paso-revisa')
+    @include('paso-subida')
+    @include('paso-listo')
+
+    <!-- Álbum -->
+    <section class="tarjeta album-card" id="tarjetaAlbum">
+      <h2 class="tarjeta__titulo" data-i18n="elAlbum">El álbum</h2>
+      <a class="btn btn--teal" href="album.html" data-link="album.html" data-i18n="verMomentos">Ver momentos</a>
+      <p class="album-card__nota" id="notaAlbum" data-i18n="notaEnVivo">Las fotos se ven en vivo. Reacciona a tus favoritas.</p>
+    </section>
+
+    @include('libro')
+  </main>
+
+  <div class="flash" id="flash"></div>
+  @include('toast')
+  @include('scripts-base')
+  <script src="js/sonido.js"></script>
+  <script src="js/fotos.js"></script>
+  <script src="js/subida.js"></script>
+  <script src="js/libro.js"></script>
+  <script src="js/invitados.js"></script>
+</body>
+</html>

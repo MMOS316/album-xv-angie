@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#063f48">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/invitados.css">
+  <link rel="stylesheet" href="css/subida.css">
+  <link rel="stylesheet" href="css/libro.css">
+  <title>Comparte tus fotos</title>
+</head>
+<body class="invitados">
+  <main class="columna">
+    <header class="fiesta">
+      <svg class="fiesta__mandala" width="300" height="300" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="149" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <circle cx="150" cy="150" r="119.5" stroke="#fff" stroke-opacity=".30" stroke-width="1" fill="none"/>
+        <circle cx="150" cy="150" r="89" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+        <circle cx="150" cy="150" r="59.5" stroke="#fff" stroke-opacity=".20" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" class="idioma__op" data-lang="es">Español</button>
+        <button type="button" class="idioma__op" data-lang="en">English</button>
+      </div>
+      <p class="fiesta__titulo" data-i18n="tituloXV">MIS XV AÑOS</p>
+      <h1 class="fiesta__nombre" data-ev="nombre">&nbsp;</h1>
+      <p class="fiesta__fecha" data-ev="fecha">&nbsp;</p>
+      <span class="fiesta__linea"></span>
+      <p class="fiesta__mensaje" data-ev="mensaje" data-i18n="mensaje">Comparte las fotos y videos que tomes esta noche</p>
+    </header>
+
+    <div class="aviso-error oculto" id="aviso"></div>
+
+    <!-- 01 · Inicio -->
+    <section class="tarjeta inicio" id="pasoInicio">
+      <label class="etiqueta" for="invitado" data-i18n="tuNombre">Tu nombre (opcional)</label>
+      <input class="campo" type="text" id="invitado" maxlength="40" autocomplete="name" data-i18n-ph="tuNombrePh" placeholder="Ej. Tía Lupe">
+      <div class="inicio__opciones">
+        <button type="button" class="opcion opcion--teal" id="bCamara"><span class="opcion__icono"><img src="img/camara.svg" width="30" height="23" alt=""></span><span data-i18n="tomarFoto">Tomar foto</span></button>
+        <button type="button" class="opcion" id="bGaleria"><span class="opcion__icono"><img src="img/galeria.svg" width="26" height="26" alt=""></span><span data-i18n="subirGaleria">Subir de mi galería</span></button>
+      </div>
+      <input type="file" id="fCamara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fGaleria" accept="image/*,video/*" multiple hidden>
+    </section>
+
+    <!-- 02 · Revisa tus fotos -->
+    <section class="tarjeta tarjeta--grande oculto" id="pasoRevisa">
+      <h2 class="tarjeta__titulo revisa__titulo" data-i18n="revisaTitulo">Revisa tus fotos</h2>
+      <p class="revisa__sub" id="revisaSub"></p>
+      <div class="revisa__lista" id="revisaLista"></div>
+      <div class="fila-btns revisa__acciones">
+        <button type="button" class="btn btn--claro btn--corto" id="bAgregar" data-i18n="agregarMas">+ Agregar más</button>
+        <button type="button" class="btn btn--teal" id="bSubir"></button>
+      </div>
+    </section>
+
+    <template id="tplFotoFila">
+      <div class="foto-fila">
+        <img class="foto-fila__mini" alt="">
+        <div>
+          <p class="foto-fila__etq"></p>
+          <input class="foto-fila__campo" type="text" maxlength="60">
+        </div>
+        <button type="button" class="foto-fila__quitar">×</button>
+      </div>
+    </template>
+    <!-- 02A / 02B · Subiendo (cámara o galería) -->
+    <section class="tarjeta tarjeta--grande subida oculto" id="pasoSubida" aria-live="polite">
+      <div class="subida__opciones">
+        <div class="subida__opcion" data-origen="camara"><img src="img/camara.svg" width="48" height="37" alt=""><span data-i18n="tomarFoto">Tomar foto</span></div>
+        <div class="subida__opcion" data-origen="galeria"><img src="img/galeria.svg" width="32" height="32" alt=""><span data-i18n="subirGaleria">Subir de mi galería</span></div>
+      </div>
+      <h2 class="subida__titulo" id="subidaTitulo"></h2>
+      <p class="subida__origen" id="subidaOrigen"></p>
+
+      <p class="escala escala--100">100</p>
+      <p class="escala escala--50">50</p>
+      <p class="escala escala--0">0</p>
+      <div class="elevador"><div class="elevador__cabina" id="cabina"><img id="cabinaIcono" src="img/camara.svg" alt=""></div></div>
+      <div class="recorrido"><div class="recorrido__progreso" id="progreso"></div></div>
+
+      <p class="subida__porcentaje" id="porcentaje">0%</p>
+      <p class="subida__completado" data-i18n="completado">completado</p>
+      <p class="subida__estado" id="subidaEstado"></p>
+
+      <div class="subida__archivo">
+        <img id="archivoMini" alt="">
+        <p class="subida__archivo-nombre" id="archivoNombre"></p>
+        <p class="subida__archivo-num" id="archivoNum"></p>
+      </div>
+    </section>
+    <!-- 02C · ¡Listo! -->
+    <section class="tarjeta tarjeta--grande listo oculto" id="pasoListo">
+      <div class="listo__check" aria-hidden="true">✓</div>
+      <h2 class="listo__titulo" data-i18n="listoTitulo">¡Listo!</h2>
+      <p class="listo__texto" id="listoTexto"></p>
+      <div class="listo__fotos" id="listoFotos"></div>
+      <p class="listo__parcial oculto" id="listoParcial"></p>
+      <button type="button" class="btn btn--teal oculto" id="bReintentar" data-i18n="reintentar">Reintentar las que faltan</button>
+      <a class="btn btn--teal" id="bVerAlbum" href="album.html" data-link="album.html" data-i18n="verMomentos">Ver momentos</a>
+      <button type="button" class="btn btn--claro" id="bOtra" data-i18n="tomarOtra">Tomar otra</button>
+    </section>
+
+    <!-- Álbum -->
+    <section class="tarjeta album-card" id="tarjetaAlbum">
+      <h2 class="tarjeta__titulo" data-i18n="elAlbum">El álbum</h2>
+      <a class="btn btn--teal" href="album.html" data-link="album.html" data-i18n="verMomentos">Ver momentos</a>
+      <p class="album-card__nota" id="notaAlbum" data-i18n="notaEnVivo">Las fotos se ven en vivo. Reacciona a tus favoritas.</p>
+    </section>
+
+    <!-- 03 · Libro de visitas: firma con el nombre de arriba (se pide una sola vez) -->
+    <section class="tarjeta tarjeta--grande libro" id="libro">
+
+      <div id="libroEscribir">
+        <h2 class="tarjeta__titulo" data-i18n="libroTitulo">Déjale un mensaje</h2>
+        <p class="tarjeta__sub libro__sub" data-i18n="libroSub">Tu mensaje puede aparecer en las frases del álbum</p>
+        <p class="libro__firma" id="libroFirmado"></p>
+        <textarea class="campo" id="libroMensaje" maxlength="600" data-i18n-ph="mensajePh" placeholder="Escribe algo bonito…"></textarea>
+        <p class="libro__contador" id="libroContador">0 / 600</p>
+        <button type="button" class="btn btn--teal" id="bEnviar" data-i18n="enviarMensaje">Enviar mensaje</button>
+      </div>
+
+      <!-- Ya envió -->
+      <div class="oculto" id="libroEnviado">
+        <div class="enviado__cabeza">
+          <span class="enviado__check" aria-hidden="true">✓</span>
+          <h2 class="enviado__titulo" data-i18n="yaDejaste">Ya le dejaste un mensaje</h2>
+        </div>
+        <div class="enviado__suyo">
+          <p class="enviado__texto" id="enviadoTexto"></p>
+          <p class="enviado__meta" id="enviadoMeta"></p>
+        </div>
+        <p class="enviado__falto" data-i18n="faltoAlgo">¿Te faltó algo? Puedes dejarle otro.</p>
+        <button type="button" class="btn btn--claro" id="bOtroMensaje" data-i18n="dejarOtro">Dejar otro mensaje</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="flash" id="flash"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/sonido.js"></script>
+  <script src="js/fotos.js"></script>
+  <script src="js/subida.js"></script>
+  <script src="js/libro.js"></script>
+  <script src="js/invitados.js"></script>
+</body>
+</html>

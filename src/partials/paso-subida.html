@@ -1,0 +1,25 @@
+<!-- 02A / 02B · Subiendo (cámara o galería) -->
+<section class="tarjeta tarjeta--grande subida oculto" id="pasoSubida" aria-live="polite">
+  <div class="subida__opciones">
+    <div class="subida__opcion" data-origen="camara"><img src="img/camara.svg" width="48" height="37" alt=""><span data-i18n="tomarFoto">Tomar foto</span></div>
+    <div class="subida__opcion" data-origen="galeria"><img src="img/galeria.svg" width="32" height="32" alt=""><span data-i18n="subirGaleria">Subir de mi galería</span></div>
+  </div>
+  <h2 class="subida__titulo" id="subidaTitulo"></h2>
+  <p class="subida__origen" id="subidaOrigen"></p>
+
+  <p class="escala escala--100">100</p>
+  <p class="escala escala--50">50</p>
+  <p class="escala escala--0">0</p>
+  <div class="elevador"><div class="elevador__cabina" id="cabina"><img id="cabinaIcono" src="img/camara.svg" alt=""></div></div>
+  <div class="recorrido"><div class="recorrido__progreso" id="progreso"></div></div>
+
+  <p class="subida__porcentaje" id="porcentaje">0%</p>
+  <p class="subida__completado" data-i18n="completado">completado</p>
+  <p class="subida__estado" id="subidaEstado"></p>
+
+  <div class="subida__archivo">
+    <img id="archivoMini" alt="">
+    <p class="subida__archivo-nombre" id="archivoNombre"></p>
+    <p class="subida__archivo-num" id="archivoNum"></p>
+  </div>
+</section>

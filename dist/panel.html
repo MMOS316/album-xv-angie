@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#063f48">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <meta name="robots" content="noindex">
+  <title>Panel de la festejada</title>
+</head>
+<body class="panel">
+  <!-- Entrar con la clave -->
+  <div class="login" id="login">
+    <h1 id="lTitulo">Panel</h1>
+    <p class="panel__sub">Solo para la festejada y quien la ayude</p>
+    <form id="fLogin">
+      <input class="campo" type="password" id="clave" placeholder="Clave del evento" autocomplete="current-password">
+      <button class="btn btn--teal">Entrar</button>
+      <p class="login__error" id="error"></p>
+    </form>
+  </div>
+
+  <!-- 08 · Panel -->
+  <div class="contenedor oculto" id="app">
+    <h1 id="tTitulo"></h1>
+    <p class="panel__sub" id="tSub"></p>
+
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>archivos subidos</span></div>
+      <div class="stat"><b id="sVisibles">0</b><span>en el álbum</span></div>
+      <div class="stat"><b id="sPendientes">0</b><span>por aprobar</span></div>
+      <div class="stat"><b id="sMensajes">0</b><span>mensajes</span></div>
+      <div class="stat"><b id="sReac">0</b><span>reacciones</span></div>
+    </div>
+
+    <div class="panel__acciones">
+      <a class="panel__accion" id="aCarpeta" target="_blank" rel="noopener">Carpeta en Drive</a>
+      <a class="panel__accion" id="aHoja" target="_blank" rel="noopener">Registro</a>
+      <a class="panel__accion" href="album.html" data-link="album.html" target="_blank">Ver momentos</a>
+      <a class="panel__accion" href="todas.html" data-link="todas.html" target="_blank">Ver álbum</a>
+      <a class="panel__accion" href="proyector.html" data-link="proyector.html" target="_blank">Abrir proyector</a>
+      <button class="panel__accion" id="bActualizar">Actualizar</button>
+    </div>
+
+    <label class="interruptor">
+      <input type="checkbox" id="swTodas">
+      <span class="interruptor__pista"></span>
+      <span>Mostrar el botón <b>“Ver álbum”</b> (foto principal + cuadrícula) en los momentos</span>
+    </label>
+
+    <div class="pestanas" id="pestanas">
+      <button class="pestana activa" data-f="todas">Todas</button>
+      <button class="pestana" data-f="pendiente">Por aprobar</button>
+      <button class="pestana" data-f="visible">En el álbum</button>
+      <button class="pestana" data-f="oculta">Ocultas</button>
+      <button class="pestana" data-f="top">Más queridas</button>
+      <button class="pestana" data-f="mensajes">Mensajes</button>
+    </div>
+    <div class="rejilla" id="rejilla"></div>
+    <div class="oculto" id="mensajes"></div>
+  </div>
+
+  <div class="zoom oculto" id="zoom"><img alt=""></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/panel.js"></script>
+</body>
+</html>

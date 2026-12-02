@@ -1,0 +1,21 @@
+<!-- 02 · Revisa tus fotos -->
+<section class="tarjeta tarjeta--grande oculto" id="pasoRevisa">
+  <h2 class="tarjeta__titulo revisa__titulo" data-i18n="revisaTitulo">Revisa tus fotos</h2>
+  <p class="revisa__sub" id="revisaSub"></p>
+  <div class="revisa__lista" id="revisaLista"></div>
+  <div class="fila-btns revisa__acciones">
+    <button type="button" class="btn btn--claro btn--corto" id="bAgregar" data-i18n="agregarMas">+ Agregar más</button>
+    <button type="button" class="btn btn--teal" id="bSubir"></button>
+  </div>
+</section>
+
+<template id="tplFotoFila">
+  <div class="foto-fila">
+    <img class="foto-fila__mini" alt="">
+    <div>
+      <p class="foto-fila__etq"></p>
+      <input class="foto-fila__campo" type="text" maxlength="60">
+    </div>
+    <button type="button" class="foto-fila__quitar">×</button>
+  </div>
+</template>

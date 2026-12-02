@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  @include('head')
+  <link rel="stylesheet" href="css/proyector.css">
+  <title>Proyector</title>
+</head>
+<body class="proyector">
+  <!-- 07 · Proyector (abrir en la laptop conectada a la pantalla) -->
+  <div class="proy__fondo"></div><div class="proy__fondo"></div>
+  <div class="proy__velo"></div>
+  <div class="proy__foto"></div><div class="proy__foto"></div>
+
+  <div class="proy__credito oculto" id="credito">
+    <p class="proy__nombre" data-ev="nombre"></p>
+    <p class="proy__invitado" id="pInvitado"></p>
+    <p class="proy__pie" id="pPie"></p>
+    <p class="proy__reac" id="pReac"></p>
+  </div>
+  <p class="proy__contador" id="pContador"></p>
+
+  <div class="proy__qr">
+    <img id="qr" alt="Código QR">
+    <p data-i18n="subeAqui">¡Sube tus fotos aquí!</p>
+  </div>
+
+  <div class="proy__espera" id="espera">
+    <p class="proy__nombre" data-ev="nombre"></p>
+    <p id="esperaTexto" data-i18n="escaneaCodigo">Escanea el código y comparte tus fotos</p>
+    <form class="proy__clave oculto" id="fClave">
+      <input type="password" id="clave" data-i18n-ph="claveEvento" placeholder="Clave del evento">
+      <button data-i18n="entrar">Entrar</button>
+    </form>
+  </div>
+
+  @include('scripts-base')
+  <script src="js/reacciones.js"></script>
+  <script src="js/proyector.js"></script>
+</body>
+</html>

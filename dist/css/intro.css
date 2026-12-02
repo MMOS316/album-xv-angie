@@ -1,0 +1,48 @@
+/* =========================================================
+   ENTRADA DEL ÁLBUM ("Mis XV · Angie") y botones de música
+   ========================================================= */
+.intro {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; text-align: center;
+  background: radial-gradient(circle at 50% 42%, #0a9ea9 0%, var(--teal) 35%, var(--teal-osc) 100%);
+  transition: opacity .8s ease, visibility .8s;
+}
+.intro.sale { opacity: 0; visibility: hidden; }
+.intro__mandala { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); pointer-events: none; }
+.intro__contenido { position: relative; padding: 24px; }
+.intro__corazon { width: 72px; height: 72px; margin: 0 auto 10px; animation: latido 1.6s infinite; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .2)); }
+.intro__titulo { margin: 0; font: 600 13px var(--f-texto); letter-spacing: .35em; color: var(--claro-sub); text-transform: uppercase; }
+.intro__nombre { margin: 2px 0 4px; font: italic 400 clamp(72px, 20vw, 110px)/1.05 var(--f-serif); color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, .2); }
+.intro__fecha { margin: 0 0 28px; font: 400 14px var(--f-texto); color: var(--claro); }
+.intro__pregunta { margin: 0 0 10px; font: 400 12px var(--f-dm); color: var(--claro-sub); }
+.intro__idiomas { display: flex; justify-content: center; gap: 8px; margin-bottom: 26px; }
+.intro__idioma {
+  min-width: 120px; height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid rgba(255, 255, 255, .7); background: transparent; color: #fff; font: 600 14px var(--f-texto);
+}
+.intro__idioma.activo { background: rgba(255, 255, 255, .95); color: var(--teal); border-color: transparent; }
+.intro__btn {
+  display: inline-grid; place-items: center; text-decoration: none;
+  height: 52px; padding: 0 44px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff; color: var(--teal); font: 700 16px var(--f-texto);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .22); transition: transform .15s;
+}
+.intro__btn:active { transform: scale(.96); }
+@keyframes latido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+
+/* ---------- Botones de música (arriba a la derecha, debajo del idioma) ---------- */
+.musica { position: absolute; right: 0; top: 54px; z-index: 4; display: flex; align-items: center; gap: 8px; }
+.musica__btn {
+  position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer; background: #fff; color: var(--teal);
+  box-shadow: 0 4px 12px rgba(6, 63, 72, .14); font-size: 12px;
+}
+.musica__btn--chico { width: 40px; height: 40px; }
+.musica__btn.sonando::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--teal); animation: pulso 1.6s infinite; }
+@keyframes pulso { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.35); } }
+.musica__btn.invita { animation: invita 1.8s ease-in-out 3; }
+@keyframes invita { 50% { transform: scale(1.15); } }
+.musica__yt { position: fixed; left: -400px; bottom: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__corazon, .musica__btn.sonando::after { animation: none; }
+}

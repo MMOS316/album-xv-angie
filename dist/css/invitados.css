@@ -1,0 +1,71 @@
+/* =========================================================
+   INVITADOS · pantallas 01 (inicio), 02 (revisa), 02A/02B (subiendo), 02C (listo)
+   ========================================================= */
+body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc) 0, var(--teal) 844px) no-repeat; }
+
+/* ---------- Cabecera de la fiesta ---------- */
+.fiesta { position: relative; height: 284px; margin: 0 -18px; text-align: center; color: var(--claro); overflow: hidden; }
+.fiesta__mandala { position: absolute; left: 50%; top: -190px; transform: translateX(-50%); pointer-events: none; }
+.fiesta__titulo { position: absolute; left: 0; right: 0; top: 64px; margin: 0; font: 600 11px var(--f-texto); letter-spacing: 3.2px; color: var(--claro-sub); }
+.fiesta__nombre { position: absolute; left: 0; right: 0; top: 83px; margin: 0; font: italic 400 80px/96px var(--f-serif); color: var(--claro); }
+.fiesta__fecha { position: absolute; left: 0; right: 0; top: 184px; margin: 0; font: 400 13px var(--f-texto); }
+.fiesta__linea { position: absolute; left: 50%; top: 211px; width: 80px; height: 1px; margin-left: -40px; background: var(--linea); }
+.fiesta__mensaje { position: absolute; left: 30px; right: 30px; top: 230px; margin: 0; font: 400 15px/1.5 var(--f-texto); }
+
+/* ---------- 01 · Tarjeta de inicio (translúcida, como en el diseño) ---------- */
+.inicio { margin-top: 0; background: #fff; box-shadow: 0 12px 30px rgba(3, 40, 46, .22); }
+.inicio__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.opcion {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  height: 112px; border-radius: 10px; cursor: pointer; transition: transform .12s ease;
+  font: 700 13px var(--f-texto); border: 1.5px solid rgba(7, 135, 146, .45);
+  background: #fff; color: var(--tinta);
+}
+.opcion--teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+.opcion:active { transform: scale(.97); }
+.opcion__icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e6f4f5; }
+.opcion--teal .opcion__icono { background: #fff; }
+
+.album-card { text-align: center; }
+.album-card .tarjeta__titulo { margin-bottom: 14px; }
+.album-card__nota { margin: 8px 0 0; font: 400 11px/16px var(--f-texto); color: var(--tinta); }
+
+/* ---------- 02 · Revisa tus fotos ---------- */
+.revisa__sub { margin: 6px 0 14px; font: 400 12px var(--f-dm); color: var(--suave); }
+.revisa__lista { display: flex; flex-direction: column; gap: 12px; }
+.foto-fila {
+  position: relative; display: grid; grid-template-columns: 76px 1fr; gap: 10px;
+  min-height: 92px; padding: 8px; background: var(--campo); border: 1px solid var(--borde); border-radius: 8px;
+}
+.foto-fila__mini { width: 76px; height: 76px; border-radius: 6px; object-fit: cover; background: #d8eff1; }
+.foto-fila__video { display: grid; place-items: center; font: 700 11px var(--f-texto); color: var(--teal); }
+.foto-fila__etq { margin: 2px 0 6px; font: 600 10px var(--f-texto); letter-spacing: .08em; color: var(--tinta); }
+.foto-fila__campo {
+  width: 100%; height: 44px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--borde);
+  background: #fff; font: 400 12px var(--f-texto); color: var(--tinta);
+}
+.foto-fila__campo::placeholder { color: var(--suave); }
+.foto-fila__campo:focus { outline: 2px solid var(--teal); border-color: transparent; }
+.foto-fila__quitar {
+  position: absolute; top: 4px; left: 4px; width: 30px; height: 30px; padding: 0; box-shadow: 0 2px 6px rgba(6, 63, 72, .2);
+  border-radius: 50%; border: 1px solid var(--borde); background: #fff; cursor: pointer;
+  font: 700 15px/28px var(--f-texto); color: var(--suave);
+}
+.foto-fila__quitar::after { content: ''; position: absolute; inset: -6px; }
+.foto-fila .foto-fila__etq { padding-right: 26px; }
+.revisa__acciones { margin-top: 16px; }
+
+/* ---------- 02C · ¡Listo! ---------- */
+.listo { text-align: center; padding-top: 26px; }
+.listo__check { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: var(--teal); color: #fff; font: 700 36px var(--f-texto); }
+.listo__titulo { margin: 12px 0 0; font: 600 36px var(--f-titulo); }
+.listo__texto { margin: 8px auto 0; max-width: 300px; font: 400 14px/20px var(--f-texto); }
+.listo__fotos { display: flex; justify-content: center; gap: 8px; margin: 22px 0 28px; min-height: 56px; }
+.listo__fotos img { width: 56px; height: 56px; object-fit: cover; border: 3px solid #fff; border-radius: 4px; box-shadow: 0 4px 10px rgba(6, 63, 72, .2); }
+.listo__fotos img:nth-child(3n+1) { transform: rotate(-6deg); }
+.listo__fotos img:nth-child(3n+2) { transform: rotate(2deg); }
+.listo__fotos img:nth-child(3n) { transform: rotate(7deg); }
+.listo .btn + .btn { margin-top: 10px; }
+.listo__parcial { margin: -12px 0 16px; font: 400 12px var(--f-dm); color: #8a2433; }
+.revisa__titulo { font-size: 30px; }
+.album-card__todas { margin-bottom: 10px; }

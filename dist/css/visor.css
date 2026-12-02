@@ -1,0 +1,47 @@
+/* =========================================================
+   VISOR · pantalla 06 (una foto en grande, se puede deslizar)
+   ========================================================= */
+.visor { position: fixed; inset: 0; z-index: 40; overflow: hidden auto; background: var(--teal-osc); }
+.visor__fondo { position: fixed; inset: -24px; background-size: cover; background-position: center; filter: blur(14px); }
+.visor__velo { position: fixed; inset: 0; background: rgba(3, 47, 56, .52); }
+.visor__columna { position: relative; width: 100%; max-width: 390px; min-height: 844px; margin: 0 auto; }
+.visor__titulo { position: absolute; left: 24px; right: 80px; top: 65px; margin: 0; font: italic 400 35px/1.1 var(--f-serif); color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.visor__titulo.largo { top: 58px; font-size: 26px; }
+.visor__contador { position: absolute; right: 24px; top: 90px; font: 400 13px var(--f-dm); color: #fff; }
+
+.visor__escena { position: absolute; left: 0; right: 0; top: 140px; height: 470px; touch-action: pan-y; }
+.visor__papel { position: absolute; left: 31px; top: 12px; width: 280px; height: 420px; background: #fffdf7; transform: rotate(4deg); }
+.visor__hoja {
+  position: absolute; left: 91px; top: 12px; width: 280px; height: 420px; margin: 0;
+  background: var(--papel); border-radius: 1px; box-shadow: 0 12px 32px rgba(0, 0, 0, .3);
+  transform: rotate(-6deg); transition: transform .35s ease, opacity .25s;
+}
+.visor__hoja.sale-izq { transform: translateX(-140%) rotate(-14deg); opacity: 0; }
+.visor__hoja.sale-der { transform: translateX(140%) rotate(6deg); opacity: 0; }
+.visor__foto { position: absolute; left: 12px; top: 12px; width: 256px; height: 320px; background: #d8eff1; overflow: hidden; }
+.visor__foto img { width: 100%; height: 100%; object-fit: cover; }
+.visor__play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 44px; text-shadow: 0 2px 14px rgba(0, 0, 0, .5); }
+.visor__pie { position: absolute; left: 12px; right: 12px; top: 345px; margin: 0; text-align: center; font: 700 25px/31px var(--f-mano); color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.visor__por { position: absolute; left: 12px; right: 12px; top: 389px; margin: 0; text-align: center; font: 400 11px var(--f-dm); color: var(--suave); }
+.visor__flor { position: absolute; left: 9px; top: 254px; pointer-events: none; }
+
+.visor__reacciones { position: absolute; left: 32px; right: 31px; top: 644px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.reac {
+  height: 44px; border: 0; border-radius: 19px; cursor: pointer;
+  background: rgba(255, 255, 255, .95); color: var(--tinta); font: 400 15px var(--f-dm);
+  transition: transform .15s;
+}
+.reac.activa { background: var(--teal); color: #fff; }
+.reac:active { transform: scale(.94); }
+.reac.salta { animation: salta .45s; }
+@keyframes salta { 40% { transform: scale(1.12); } }
+
+.visor__acciones { position: absolute; left: 32px; right: 32px; top: 734px; display: flex; justify-content: center; }
+.visor__acciones .visor__btn { width: 200px; }
+.visor__btn { height: 46px; display: grid; place-items: center; border-radius: 8px; border: 1px solid #bce4e7; cursor: pointer; text-decoration: none; font: 400 13px var(--f-dm); }
+.visor__btn--claro { background: #fff; color: var(--tinta); }
+.visor__btn--teal { background: var(--teal); color: #fff; font-weight: 700; }
+
+@media (max-height: 760px) {
+  .visor__columna { min-height: 760px; }
+}

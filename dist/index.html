@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#063f48">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <title>Mis XV</title>
+</head>
+<body class="entrada">
+  <!-- Pantalla principal "Mis XV · Angie": aquí eligen su idioma y comienzan -->
+  <div class="intro" id="intro">
+    <svg class="intro__mandala" width="420" height="420" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="149" stroke="#fff" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+      <circle cx="150" cy="150" r="119.5" stroke="#fff" stroke-opacity=".22" stroke-width="1" fill="none"/>
+      <circle cx="150" cy="150" r="89" stroke="#fff" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
+    </svg>
+    <div class="intro__contenido">
+      <img class="intro__corazon" src="img/corazon.svg" width="24" height="24" alt="">
+      <p class="intro__titulo" data-i18n="introTitulo">MIS XV</p>
+      <h1 class="intro__nombre" data-ev="nombre">&nbsp;</h1>
+      <p class="intro__fecha" data-ev="fecha">&nbsp;</p>
+
+      <p class="intro__pregunta">Elige tu idioma · Choose your language</p>
+      <div class="intro__idiomas" role="group" aria-label="Idioma / Language">
+        <button type="button" class="idioma__op intro__idioma" data-lang="es">Español</button>
+        <button type="button" class="idioma__op intro__idioma" data-lang="en">English</button>
+      </div>
+
+      <a class="intro__btn" href="invitados.html" data-link="invitados.html" data-i18n="comienza">Comienza</a>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/entrada.js"></script>
+</body>
+</html>

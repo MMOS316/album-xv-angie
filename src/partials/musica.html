@@ -1,0 +1,10 @@
+<!-- Música: solo los botones; el reproductor de YouTube queda escondido -->
+<div class="musica oculto" id="musica">
+  <button type="button" class="musica__btn musica__btn--chico" id="musicaPrev" data-i18n-aria="cancionAnterior" aria-label="Canción anterior">⏮</button>
+  <button type="button" class="musica__btn" id="musicaPlay" data-i18n-aria="musica" aria-label="Música" aria-pressed="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  </button>
+  <button type="button" class="musica__btn musica__btn--chico" id="musicaNext" data-i18n-aria="cancionSiguiente" aria-label="Siguiente canción">⏭</button>
+  <div class="musica__yt" id="musicaYT" aria-hidden="true"></div>
+  <audio id="musicaAudio" loop playsinline></audio>
+</div>

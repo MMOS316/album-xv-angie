@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  @include('head')
+  <link rel="stylesheet" href="css/album.css">
+  <link rel="stylesheet" href="css/visor.css">
+  <link rel="stylesheet" href="css/todas.css">
+  <title>Álbum</title>
+</head>
+<body class="album">
+  <main class="columna">
+    @include('cabecera-album')
+    <div class="album__barra">
+      <a class="todas__volver album__volver" href="invitados.html" data-link="invitados.html" data-i18n="volver">Volver</a>
+    </div>
+    @include('frases')
+
+    <!-- 05 · Álbum revelado (solo lectura) -->
+    <div id="vistaAlbum">
+      <!-- Lleva a la cuadrícula (foto principal + todas). Se prende y apaga desde el panel -->
+      <a class="btn btn--teal todas__btn album__btnAlbum oculto" id="bVerAlbum" href="todas.html" data-link="todas.html">
+        <img src="img/corazon.svg" width="24" height="24" alt="">
+        <span data-i18n="verAlbumBtn">Ver álbum</span>
+      </a>
+      <div class="herramientas">
+        <p class="herramientas__pista" data-i18n="pista">Arrastra las fotos con el dedo · tócalas para verlas</p>
+        <div class="herramientas__btns">
+          <button type="button" class="chip" id="bQueridas" data-i18n="masQueridas">Más queridas</button>
+          <button type="button" class="chip" id="bRevolver" data-i18n="revolver">Revolver</button>
+          <button type="button" class="chip" id="bHora" data-i18n="porHora">⇅ Por hora</button>
+        </div>
+      </div>
+      <div class="tablero" id="tablero"></div>
+      <button type="button" class="ver-mas" id="bVerMas">
+        <img src="img/corazon.svg" width="24" height="24" alt="">
+        <span data-i18n="verMas">Ver más</span>
+      </button>
+      <p class="album__total" id="total"></p>
+    </div>
+
+    <!-- 04 · Revelando -->
+    <section class="revelando oculto" id="vistaRevelando">
+      <h2 class="revelando__titulo" data-i18n="revelandoTitulo">Las fotos se están revelando…</h2>
+      <p class="revelando__reloj" id="reloj">00:00:00</p>
+      <p class="revelando__texto" id="relojTexto"></p>
+    </section>
+
+    <div class="aviso-error oculto" id="aviso"></div>
+  </main>
+
+  @include('visor')
+  @include('toast')
+  @include('scripts-base')
+  <script src="js/reacciones.js"></script>
+  <script src="js/frases.js"></script>
+  <script src="js/visor.js"></script>
+  <script src="js/album.js"></script>
+</body>
+</html>

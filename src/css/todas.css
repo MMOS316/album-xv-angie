@@ -1,0 +1,46 @@
+/* =========================================================
+   VER EL ÁLBUM · pantalla 05B
+   Una sola foto redonda (la principal de la quinceañera,
+   se elige en el panel) y abajo las demás en cuadrícula.
+   ========================================================= */
+body.todas { background: var(--album-fondo); }
+.todas .columna { max-width: 430px; padding: 0 20px 40px; }
+
+.todas__cab { position: relative; height: 244px; }
+.todas__cab .idioma { right: -4px; }
+.todas__cab .musica { right: -4px; top: 98px; }
+.todas__cab .cab-album__titulo { left: 4px; }
+.todas__cab .cab-album__nombre { left: 4px; }
+.todas__volver {
+  position: absolute; left: 0; top: 98px; height: 40px; padding: 0 22px;
+  display: grid; place-items: center; background: #fff; border: 1px solid #a3ced2; border-radius: 8px;
+  text-decoration: none; font: 400 12px var(--f-dm); color: var(--tinta);
+}
+.todas__titulo { position: absolute; left: 0; top: 156px; margin: 0; font: 600 36px var(--f-titulo); color: var(--tinta); }
+.todas__sub { position: absolute; left: 0; top: 207px; margin: 0; font: 400 12px var(--f-dm); color: var(--suave); }
+
+/* Foto principal: la única redonda */
+.principal { display: block; margin: 10px auto 22px; padding: 0; border: 0; background: none; cursor: pointer; }
+.principal__aro {
+  display: block; width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
+  border: 7px solid #fff; background: #d8eff1;
+  box-shadow: 0 0 0 2px #a3ced2, 0 14px 30px rgba(6, 63, 72, .28);
+}
+.principal__aro img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Las demás: cuadrícula de 3 columnas */
+.cuadricula { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cuadricula__foto {
+  position: relative; aspect-ratio: 1; padding: 0; border: 3px solid #fff; border-radius: 4px;
+  background: #d8eff1; overflow: hidden; cursor: pointer; box-shadow: 0 4px 10px rgba(6, 63, 72, .1);
+}
+.cuadricula__foto img { width: 100%; height: 100%; object-fit: cover; }
+.cuadricula__play { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: 22px; text-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
+
+.todas__cierre { margin-top: 30px; text-align: center; }
+.todas__cierre p { margin: 0; }
+.todas__frase { font: 700 28px var(--f-mano); color: var(--tinta); }
+.todas__fecha { margin-top: 8px !important; font: 400 12px var(--f-dm); color: var(--suave); }
+.todas__vacio { padding: 40px 0; text-align: center; font: 400 14px var(--f-dm); color: var(--suave); }
+.todas__btn { height: 52px; margin: 4px 0 6px; border-radius: 10px; }
+.todas__btn img { width: 24px; height: 24px; }

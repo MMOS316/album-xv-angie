@@ -1,0 +1,26 @@
+<!-- 03 · Libro de visitas: firma con el nombre de arriba (se pide una sola vez) -->
+<section class="tarjeta tarjeta--grande libro" id="libro">
+
+  <div id="libroEscribir">
+    <h2 class="tarjeta__titulo" data-i18n="libroTitulo">Déjale un mensaje</h2>
+    <p class="tarjeta__sub libro__sub" data-i18n="libroSub">Tu mensaje puede aparecer en las frases del álbum</p>
+    <p class="libro__firma" id="libroFirmado"></p>
+    <textarea class="campo" id="libroMensaje" maxlength="600" data-i18n-ph="mensajePh" placeholder="Escribe algo bonito…"></textarea>
+    <p class="libro__contador" id="libroContador">0 / 600</p>
+    <button type="button" class="btn btn--teal" id="bEnviar" data-i18n="enviarMensaje">Enviar mensaje</button>
+  </div>
+
+  <!-- Ya envió -->
+  <div class="oculto" id="libroEnviado">
+    <div class="enviado__cabeza">
+      <span class="enviado__check" aria-hidden="true">✓</span>
+      <h2 class="enviado__titulo" data-i18n="yaDejaste">Ya le dejaste un mensaje</h2>
+    </div>
+    <div class="enviado__suyo">
+      <p class="enviado__texto" id="enviadoTexto"></p>
+      <p class="enviado__meta" id="enviadoMeta"></p>
+    </div>
+    <p class="enviado__falto" data-i18n="faltoAlgo">¿Te faltó algo? Puedes dejarle otro.</p>
+    <button type="button" class="btn btn--claro" id="bOtroMensaje" data-i18n="dejarOtro">Dejar otro mensaje</button>
+  </div>
+</section>
