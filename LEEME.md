@@ -51,3 +51,5 @@ El repositorio está conectado a Cloudflare Workers (proyecto `albumxvangie`).
 Cada cambio que llega a la rama `main` se publica solo en https://albumxvangie.mm71298.workers.dev
 en uno o dos minutos. Cloudflare sube la carpeta `dist` (ver `wrangler.jsonc`), así que
 antes de guardar cambios hay que correr `node build.js` para regenerarla.
+
+Última publicación automática: 1 de diciembre de 2026.
