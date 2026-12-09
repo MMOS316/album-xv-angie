@@ -60,6 +60,12 @@
       const bts = el('div', 'pfoto__btns');
       if (x.estado !== 'visible') bts.appendChild(boton(x, 'visible', x.estado === 'pendiente' ? 'Aprobar' : 'Mostrar', 'pbtn pbtn--mostrar'));
       if (x.estado !== 'oculta') bts.appendChild(boton(x, 'oculta', 'Ocultar', 'pbtn pbtn--ocultar'));
+      bts.appendChild(botonBorrar('Borrar', async () => {
+        await PLUS.reintentar(() => PLUS.post({ accion: 'borrar', clave, id: x.id }));
+        datos.archivos = datos.archivos.filter((y) => y.id !== x.id);
+        if (principal === x.id) principal = '';
+        PLUS.toast('Foto borrada (queda 30 días en la papelera de Drive)');
+      }));
       d.appendChild(bts);
       if (!x.video) {
         const bp = el('button', 'pbtn pbtn--principal' + (esPrincipal ? ' activa' : ''), esPrincipal ? '★ Es la foto principal' : '☆ Poner como principal');
@@ -89,9 +95,34 @@
         catch (e) { PLUS.toast('No se pudo cambiar: ' + e.message); }
         pintar();
       };
-      d.append(c, b);
+      const bb = botonBorrar('Borrar', async () => {
+        await PLUS.reintentar(() => PLUS.post({ accion: 'borrarMensaje', clave, id: x.id }));
+        datos.mensajes = datos.mensajes.filter((y) => y.id !== x.id);
+        PLUS.toast('Mensaje borrado');
+      });
+      const acc = el('div', 'mensaje__acciones'); acc.append(b, bb);
+      d.append(c, acc);
       m.appendChild(d);
     }
+  }
+
+  // Borrar pide un segundo toque para confirmar (por si se toca sin querer)
+  function botonBorrar(texto, accion) {
+    const b = el('button', 'pbtn pbtn--borrar', texto);
+    let armado = null;
+    b.onclick = async () => {
+      if (!armado) {
+        b.classList.add('armado'); b.textContent = 'Sí, borrar';
+        armado = setTimeout(() => { armado = null; b.classList.remove('armado'); b.textContent = texto; }, 4000);
+        return;
+      }
+      clearTimeout(armado); armado = null;
+      b.disabled = true; b.textContent = 'Borrando…';
+      try { await accion(); }
+      catch (e) { PLUS.toast('No se pudo borrar: ' + e.message); }
+      pintar();
+    };
+    return b;
   }
 
   function boton(x, estado, texto, cls) {

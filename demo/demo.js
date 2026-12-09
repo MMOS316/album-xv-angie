@@ -31,7 +31,7 @@
     [BASE[0].id]: { '❤️': 12, '🔥': 4 }, [BASE[3].id]: { '❤️': 7, '🔥': 2 }, [BASE[1].id]: { '😂': 5 }, [BASE[2].id]: { '❤️': 1 }, [BASE[5].id]: { '❤️': 3 },
   });
   const moderacion = () => leer('moderacion', {});
-  const todas = () => subidas().concat(BASE).map((f) => Object.assign({}, f, { estado: moderacion()[f.id] || 'visible' })).sort((a, b) => b.t - a.t);
+  const todas = () => subidas().concat(BASE).map((f) => Object.assign({}, f, { estado: moderacion()[f.id] || 'visible' })).filter((f) => f.estado !== 'borrada').sort((a, b) => b.t - a.t);
   const publico = (f) => ({ id: f.id, t: f.t, invitado: f.invitado, pie: f.pie, video: f.video });
 
   // ---------- fotos: las de ejemplo y las que subas ----------
@@ -92,6 +92,8 @@
     if (d.accion === 'admin') return { ok: true, archivos: todas(), mensajes: mensajes(), reacciones: reacciones(), carpetaUrl: '#', hojaUrl: '#', evento: await P.evento() };
     if (d.accion === 'ajuste') { if (d.nombre === 'fotoPrincipal') escribir('principal', String(d.valor || '')); else escribir('todas', !!d.valor); return { ok: true }; }
     if (d.accion === 'moderar') { const m = moderacion(); m[d.id] = d.estado; escribir('moderacion', m); return { ok: true }; }
+    if (d.accion === 'borrar') { const m = moderacion(); m[d.id] = 'borrada'; escribir('moderacion', m); if (leer('principal', '') === d.id) escribir('principal', ''); return { ok: true }; }
+    if (d.accion === 'borrarMensaje') { escribir('mensajes', mensajes().filter((y) => y.id !== d.id)); return { ok: true }; }
     if (d.accion === 'moderarMensaje') { const m = mensajes(); const x = m.find((y) => y.id === d.id); if (x) x.estado = d.estado; escribir('mensajes', m); return { ok: true }; }
     return { ok: true };
   };

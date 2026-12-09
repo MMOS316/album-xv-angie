@@ -89,6 +89,8 @@ function doPost(e) {
       case 'admin': validarClave_(d.clave); return datosAdmin_();
       case 'moderar': validarClave_(d.clave); return moderar_(d.id, d.estado);
       case 'moderarMensaje': validarClave_(d.clave); return moderarMensaje_(d.id, d.estado);
+      case 'borrar': validarClave_(d.clave); return borrar_(d.id);
+      case 'borrarMensaje': validarClave_(d.clave); return borrarMensaje_(d.id);
       case 'reaccionar': return reaccionar_(d);
       case 'ajuste': validarClave_(d.clave); return guardarAjuste_(d.nombre, d.valor);
       default: throw new Error('Acción desconocida');
@@ -240,6 +242,25 @@ function moderar_(id, estado) {
   return { id: id, estado: estado };
 }
 
+// Borra una foto o video: el archivo va a la papelera de Drive (se puede recuperar 30 días)
+// y desaparece del álbum, del proyector y del panel.
+function borrar_(id) {
+  id = String(id || '');
+  if (!/^[A-Za-z0-9_-]{10,80}$/.test(id)) throw new Error('Datos inválidos');
+  const h = hoja_('Fotos');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const celda = h.getRange('A:A').createTextFinder(id).matchEntireCell(true).findNext();
+    if (!celda) throw new Error('No encontré esa foto');
+    try { DriveApp.getFileById(id).setTrashed(true); } catch (err) { /* ya no estaba en Drive */ }
+    h.deleteRow(celda.getRow());
+  } finally { lock.releaseLock(); }
+  if (ajuste_('fotoPrincipal', '') === id) guardarAjuste_('fotoPrincipal', '');
+  CacheService.getScriptCache().removeAll(['lista', 'reac']);
+  return { id: id, borrada: true };
+}
+
 // ------------------------------ Ajustes del panel ------------------------------
 const AJUSTES_PERMITIDOS = ['mostrarTodas', 'fotoPrincipal'];
 function ajustes_() {
@@ -273,7 +294,7 @@ function mensajes_() {
   if (n < 1) return [];
   return m.getRange(2, 1, n, 4).getValues()
     .map((r, i) => ({ id: i + 2, t: new Date(r[0]).getTime(), invitado: r[1], mensaje: String(r[2]), estado: r[3] || 'visible' }))
-    .filter(x => x.mensaje)
+    .filter(x => x.mensaje && x.estado !== 'borrada')
     .reverse();
 }
 
@@ -286,6 +307,16 @@ function frasesPublicas_() {
     .map(x => ({ id: x.id, texto: x.mensaje, autor: x.invitado }));
   try { cache.put('frases', JSON.stringify(frases), 30); } catch (err) {}
   return frases;
+}
+
+// Los mensajes se marcan como borrados (no se quita la fila, porque su número es su id)
+function borrarMensaje_(id) {
+  const fila = Number(id);
+  const h = hoja_('Mensajes');
+  if (!(fila >= 2 && fila <= h.getLastRow())) throw new Error('No encontré ese mensaje');
+  h.getRange(fila, 4).setValue('borrada');
+  CacheService.getScriptCache().remove('frases');
+  return { id: fila, borrada: true };
 }
 
 function moderarMensaje_(id, estado) {

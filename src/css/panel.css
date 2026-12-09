@@ -33,6 +33,10 @@ body.panel { background: #073e44; color: #fff; }
 .pbtn { flex: 1; height: 34px; border: 0; border-radius: 8px; cursor: pointer; font: 700 12px var(--f-texto); color: #fff; }
 .pbtn--ocultar { background: #7a2333; }
 .pbtn--mostrar { background: #2f7a4a; }
+.pbtn--borrar { flex: 0 0 auto; padding: 0 12px; white-space: nowrap; background: transparent; border: 1px solid #c4485e; color: #f3a3b1; }
+.pbtn--borrar.armado { flex: 1; background: #c4485e; color: #fff; }
+.mensaje__acciones { display: flex; flex-direction: column; gap: 6px; flex: 0 0 150px; }
+.mensaje__acciones .pbtn { flex: none; width: 100%; }
 .pbtn--principal { background: transparent; border: 1px solid rgba(255, 255, 255, .35); }
 .pbtn--principal.activa { background: #f5c542; border-color: #f5c542; color: #3a2a00; }
 .pfoto.es-principal { outline: 3px solid #f5c542; outline-offset: -3px; }
