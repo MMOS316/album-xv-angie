@@ -16,12 +16,6 @@
       I18N.vars.nombre = ev.nombre;
       I18N.aplicar();
       PLUS.pintarEvento(ev);
-      // En la portada va la foto principal que eligen en el panel
-      if (ev.fotoPrincipal) {
-        const img = $('#tapaFoto');
-        img.onload = () => { img.classList.remove('oculto'); $('#tapaSinFoto').classList.add('oculto'); };
-        PLUS.foto(img, ev.fotoPrincipal, 700);
-      }
     } catch (e) { /* sin conexión: igual se puede entrar */ }
   })();
 
