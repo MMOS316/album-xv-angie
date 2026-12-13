@@ -4,7 +4,7 @@
 // =========================================================
 (function () {
   const { $, $$ } = PLUS;
-  const MAX = 20;
+  const MAX = 4;     // fotos por tanda (para que suban rápido)
   let EV = null;
   let seleccion = [];          // [{ file, url, pie }]
   let origen = 'camara';       // 'camara' | 'galeria'
@@ -38,6 +38,7 @@
   function pintarRevisa() {
     const n = seleccion.length;
     $('#revisaSub').textContent = I18N.t('revisaSub', { n });
+    $('#bAgregar').classList.toggle('oculto', n >= MAX);   // ya no caben más en esta tanda
     $('#bSubir').textContent = I18N.t('subirN', { n });
     const lista = $('#revisaLista');
     lista.innerHTML = '';
@@ -50,7 +51,10 @@
       const campo = $('.foto-fila__campo', fila);
       campo.placeholder = I18N.t('mensajitoPh');
       campo.value = it.pie;
-      campo.addEventListener('input', () => { it.pie = campo.value; });
+      const cuenta = $('.foto-fila__cuenta', fila);
+      const contar = () => { cuenta.textContent = campo.value.length + ' / 50'; cuenta.classList.toggle('lleno', campo.value.length >= 50); };
+      contar();
+      campo.addEventListener('input', () => { it.pie = campo.value; contar(); });
       const quitar = $('.foto-fila__quitar', fila);
       quitar.setAttribute('aria-label', I18N.t('quitarFoto'));
       quitar.onclick = () => {

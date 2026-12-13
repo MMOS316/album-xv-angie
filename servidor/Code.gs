@@ -190,7 +190,7 @@ function subir_(d) {
   if (esImagen && mb > 25) throw new Error('La foto es demasiado grande');
 
   const invitado = limpiar_(d.invitado, 40);
-  const pie = limpiar_(d.pie, 60);
+  const pie = limpiar_(d.pie, 50);
   const original = limpiar_(d.nombre, 80).replace(/[\\/:*?"|]/g, '');
   const ext = original.indexOf('.') > -1 ? original.split('.').pop().slice(0, 5) : (esImagen ? 'jpg' : 'mp4');
   const ahora = new Date();

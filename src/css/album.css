@@ -8,8 +8,9 @@ body.album { background: var(--album-fondo); }
 /* ---------- Cabecera chica ---------- */
 .cab-album { position: relative; height: 96px; }
 .cab-album .idioma { right: 0; }
-.cab-album__titulo { position: absolute; left: 8px; top: 22px; margin: 0; font: 700 10px var(--f-dm); letter-spacing: 1px; color: var(--suave); }
-.cab-album__nombre { position: absolute; left: 8px; top: 34px; margin: 0; font: italic 400 34px var(--f-serif); color: var(--tinta); }
+.cab-album .inicio-btn { left: 0; top: 26px; }
+.cab-album__titulo { position: absolute; left: 54px; top: 22px; margin: 0; font: 700 10px var(--f-dm); letter-spacing: 1px; color: var(--suave); }
+.cab-album__nombre { position: absolute; left: 54px; top: 34px; margin: 0; font: italic 400 34px var(--f-serif); color: var(--tinta); }
 .cab-album__subir {
   position: absolute; right: 2px; top: 54px; width: 38px; height: 36px; border-radius: 12px;
   display: grid; place-items: center; background: var(--teal); color: #fff; text-decoration: none;

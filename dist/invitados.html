@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#063f48">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400&family=Great+Vibes&family=Caveat:wght@700&family=Cormorant+Garamond:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/invitados.css">
   <link rel="stylesheet" href="css/subida.css">
@@ -22,6 +22,10 @@
         <circle cx="150" cy="150" r="89" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
         <circle cx="150" cy="150" r="59.5" stroke="#fff" stroke-opacity=".20" stroke-width="1" fill="none"/>
       </svg>
+      <!-- Regresa a la pantalla principal (la portada del libro) -->
+      <a class="inicio-btn" href="index.html" data-link="index.html" data-i18n-aria="menuPrincipal" aria-label="Menú principal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </a>
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" class="idioma__op" data-lang="es">Español</button>
         <button type="button" class="idioma__op" data-lang="en">English</button>
@@ -63,7 +67,8 @@
         <img class="foto-fila__mini" alt="">
         <div>
           <p class="foto-fila__etq"></p>
-          <input class="foto-fila__campo" type="text" maxlength="60">
+          <input class="foto-fila__campo" type="text" maxlength="50">
+          <span class="foto-fila__cuenta" aria-hidden="true"></span>
         </div>
         <button type="button" class="foto-fila__quitar">×</button>
       </div>

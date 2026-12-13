@@ -1,33 +1,101 @@
 /* =========================================================
    ENTRADA DEL ÁLBUM ("Mis XV · Angie") y botones de música
    ========================================================= */
-.intro {
-  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; overflow: hidden; text-align: center;
-  background: radial-gradient(circle at 50% 42%, #0a9ea9 0%, var(--teal) 35%, var(--teal-osc) 100%);
-  transition: opacity .8s ease, visibility .8s;
+.portada {
+  position: fixed; inset: 0; z-index: 80; overflow: hidden; text-align: center;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  padding: 76px 20px 40px;
+  background: radial-gradient(circle at 50% 45%, #0a9ea9 0%, var(--teal) 38%, var(--teal-osc) 100%);
+  --oro: #a8834c; --oro-claro: #c9a66b; --papel-libro: #f5ecdc;
 }
-.intro.sale { opacity: 0; visibility: hidden; }
-.intro__mandala { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); pointer-events: none; }
-.intro__contenido { position: relative; padding: 24px; }
-.intro__corazon { width: 72px; height: 72px; margin: 0 auto 10px; animation: latido 1.6s infinite; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .2)); }
-.intro__titulo { margin: 0; font: 600 13px var(--f-texto); letter-spacing: .35em; color: var(--claro-sub); text-transform: uppercase; }
-.intro__nombre { margin: 2px 0 4px; font: italic 400 clamp(72px, 20vw, 110px)/1.05 var(--f-serif); color: #fff; text-shadow: 0 4px 18px rgba(0, 0, 0, .2); }
-.intro__fecha { margin: 0 0 28px; font: 400 14px var(--f-texto); color: var(--claro); }
-.intro__pregunta { margin: 0 0 10px; font: 400 12px var(--f-dm); color: var(--claro-sub); }
-.intro__idiomas { display: flex; justify-content: center; gap: 8px; margin-bottom: 26px; }
-.intro__idioma {
-  min-width: 120px; height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid rgba(255, 255, 255, .7); background: transparent; color: #fff; font: 600 14px var(--f-texto);
+
+/* Idioma arriba */
+.portada__idiomas {
+  position: absolute; top: max(16px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35);
+  transition: opacity .35s ease;
 }
-.intro__idioma.activo { background: rgba(255, 255, 255, .95); color: var(--teal); border-color: transparent; }
-.intro__btn {
-  display: inline-grid; place-items: center; text-decoration: none;
-  height: 52px; padding: 0 44px; border: 0; border-radius: 999px; cursor: pointer;
-  background: #fff; color: var(--teal); font: 700 16px var(--f-texto);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .22); transition: transform .15s;
+.portada__idioma {
+  min-width: 108px; height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: #fff; font: 600 13px var(--f-texto);
 }
-.intro__btn:active { transform: scale(.96); }
-@keyframes latido { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.12); } 30% { transform: scale(1); } 45% { transform: scale(1.08); } }
+.portada__idioma.activo { background: #fff; color: var(--teal); }
+
+/* ---------- El libro ---------- */
+.libro__escena {
+  width: min(80vw, 330px); perspective: 1700px;
+  transition: transform 1s cubic-bezier(.45, 0, .2, 1);
+}
+.libro { position: relative; width: 100%; aspect-ratio: 1 / 1.1; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45, 0, .2, 1); }
+
+/* Grosor de las hojas (borde derecho e inferior) */
+.libro::after {
+  content: ''; position: absolute; top: 5px; bottom: -7px; left: 6px; right: -7px; z-index: -1;
+  border-radius: 3px 8px 8px 3px;
+  background: repeating-linear-gradient(0deg, #efe6d4 0 2px, #e2d5bd 2px 3px);
+  box-shadow: 0 24px 40px rgba(2, 30, 34, .45);
+}
+
+.libro__pagina {
+  position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden;
+  border-radius: 3px 8px 8px 3px; background: #fbf6ec;
+  box-shadow: inset 14px 0 18px -12px rgba(80, 55, 20, .35);
+}
+.libro__luz { position: absolute; inset: 15%; border-radius: 50%; background: radial-gradient(circle, #fff 0%, rgba(255, 246, 220, .8) 40%, rgba(255, 246, 220, 0) 72%); opacity: .55; transition: opacity .8s, transform .8s; }
+.libro__bienvenida { position: relative; margin: 0; font: 400 44px 'Great Vibes', cursive; color: var(--oro); }
+
+.libro__tapa {
+  position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  transition: transform 1.3s cubic-bezier(.5, 0, .25, 1);
+}
+.tapa__frente, .tapa__dorso { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tapa__dorso { transform: rotateY(180deg); background: linear-gradient(90deg, #e3d4b8, #eadcc2); }
+.tapa__frente {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8% 10%;
+  color: var(--oro);
+  background:
+    linear-gradient(90deg, rgba(60, 40, 10, .22) 0, rgba(60, 40, 10, .06) 5%, rgba(255, 255, 255, .25) 6.5%, rgba(255, 255, 255, 0) 9%),
+    linear-gradient(160deg, #f8f1e3 0%, var(--papel-libro) 55%, #ecdfc7 100%);
+  box-shadow: inset 0 0 0 1px rgba(168, 131, 76, .35);
+}
+.tapa__esquina { position: absolute; width: 17%; height: auto; color: var(--oro-claro); }
+.tapa__esquina--1 { top: 4%; left: 6.5%; }
+.tapa__esquina--2 { top: 4%; right: 4%; transform: scaleX(-1); }
+.tapa__esquina--3 { bottom: 4%; left: 6.5%; transform: scaleY(-1); }
+.tapa__esquina--4 { bottom: 4%; right: 4%; transform: scale(-1, -1); }
+
+.tapa__titulo { margin: 0 0 6%; font: 600 clamp(15px, 4.6vw, 19px) var(--f-titulo); letter-spacing: .22em; text-transform: uppercase; color: #8d6b38; }
+.tapa__marco {
+  width: 62%; aspect-ratio: 1 / 1.08; padding: 2.5%; background: #fffaf0;
+  border: 1px solid var(--oro-claro); box-shadow: 0 6px 14px rgba(90, 60, 20, .18), inset 0 0 0 4px #fffaf0, inset 0 0 0 5px rgba(201, 166, 107, .6);
+}
+.tapa__foto, .tapa__sinfoto { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tapa__sinfoto { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, #0a9ea9, var(--teal-osc)); }
+.tapa__nombre { margin: 5% 0 0; font: 400 clamp(36px, 11vw, 46px)/1 'Great Vibes', var(--f-serif); color: #9b7640; }
+.tapa__adorno { width: 42%; height: auto; margin-top: 2%; color: var(--oro-claro); }
+.tapa__fecha { margin: 2% 0 0; font: 600 9.5px var(--f-texto); letter-spacing: .18em; text-transform: uppercase; color: #9a8158; }
+
+/* Botón Abrir */
+.portada__abrir {
+  height: 54px; padding: 0 56px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff; color: var(--teal); font: 700 16px var(--f-texto); letter-spacing: .04em;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .25); transition: transform .15s, opacity .35s;
+}
+.portada__abrir:active { transform: scale(.96); }
+
+/* Destello final */
+.portada__destello { position: fixed; inset: 0; z-index: 90; background: #fff; opacity: 0; pointer-events: none; transition: opacity .45s ease-in; }
+
+/* ---------- Animación: acercamiento, se abre la tapa, destello ---------- */
+.portada.abriendo .portada__idiomas, .portada.abriendo .portada__abrir { opacity: 0; pointer-events: none; }
+.portada.abriendo .libro__escena { transform: translateY(-34px) scale(1.18); }
+.portada.abierta .libro__tapa { transform: rotateY(-168deg); }
+.portada.abierta .libro__luz { opacity: 1; transform: scale(1.4); }
+.portada.entrando .libro__escena { transform: translateY(-34px) scale(3); transition-duration: .9s; }
+.portada.entrando .libro__bienvenida { opacity: 0; transition: opacity .5s; }
+.portada.destello .portada__destello { opacity: 1; }
+
 
 /* ---------- Botones de música (arriba a la derecha, debajo del idioma) ---------- */
 .musica { position: absolute; right: 0; top: 54px; z-index: 4; display: flex; align-items: center; gap: 8px; }
@@ -44,5 +112,6 @@
 .musica__yt { position: fixed; left: -400px; bottom: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .intro__corazon, .musica__btn.sonando::after { animation: none; }
+  .musica__btn.sonando::after { animation: none; }
+  .libro__escena, .libro, .libro__tapa { transition: none; }
 }

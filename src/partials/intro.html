@@ -1,22 +1,60 @@
-<!-- Pantalla principal "Mis XV · Angie": aquí eligen su idioma y comienzan -->
-<div class="intro" id="intro">
-  <svg class="intro__mandala" width="420" height="420" viewBox="0 0 300 300" aria-hidden="true">
-    <circle cx="150" cy="150" r="149" stroke="#fff" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
-    <circle cx="150" cy="150" r="119.5" stroke="#fff" stroke-opacity=".22" stroke-width="1" fill="none"/>
-    <circle cx="150" cy="150" r="89" stroke="#fff" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="6 6" fill="none"/>
-  </svg>
-  <div class="intro__contenido">
-    <img class="intro__corazon" src="img/corazon.svg" width="24" height="24" alt="">
-    <p class="intro__titulo" data-i18n="introTitulo">MIS XV</p>
-    <h1 class="intro__nombre" data-ev="nombre">&nbsp;</h1>
-    <p class="intro__fecha" data-ev="fecha">&nbsp;</p>
-
-    <p class="intro__pregunta">Elige tu idioma · Choose your language</p>
-    <div class="intro__idiomas" role="group" aria-label="Idioma / Language">
-      <button type="button" class="idioma__op intro__idioma" data-lang="es">Español</button>
-      <button type="button" class="idioma__op intro__idioma" data-lang="en">English</button>
-    </div>
-
-    <a class="intro__btn" href="invitados.html" data-link="invitados.html" data-i18n="comienza">Comienza</a>
+<!-- Pantalla principal: el álbum como libro. Eligen idioma arriba y tocan "Abrir". -->
+<div class="portada" id="portada">
+  <div class="portada__idiomas" role="group" aria-label="Idioma / Language">
+    <button type="button" class="idioma__op portada__idioma" data-lang="es">Español</button>
+    <button type="button" class="idioma__op portada__idioma" data-lang="en">English</button>
   </div>
+
+  <div class="libro__escena" id="escena">
+    <div class="libro" id="libro">
+      <!-- Primera página (se ve al abrir la tapa) -->
+      <div class="libro__pagina">
+        <span class="libro__luz"></span>
+        <p class="libro__bienvenida" data-i18n="bienvenida">Bienvenidos</p>
+      </div>
+
+      <!-- Tapa: frente con la foto y dorso -->
+      <div class="libro__tapa" id="tapa">
+        <div class="tapa__frente">
+          <svg class="tapa__esquina tapa__esquina--1" viewBox="0 0 60 60" aria-hidden="true"><use href="#flor"/></svg>
+          <svg class="tapa__esquina tapa__esquina--2" viewBox="0 0 60 60" aria-hidden="true"><use href="#flor"/></svg>
+          <svg class="tapa__esquina tapa__esquina--3" viewBox="0 0 60 60" aria-hidden="true"><use href="#flor"/></svg>
+          <svg class="tapa__esquina tapa__esquina--4" viewBox="0 0 60 60" aria-hidden="true"><use href="#flor"/></svg>
+
+          <p class="tapa__titulo" data-i18n="portadaTitulo">Mis XV Años</p>
+          <div class="tapa__marco">
+            <img class="tapa__foto oculto" id="tapaFoto" alt="">
+            <div class="tapa__sinfoto" id="tapaSinFoto">
+              <img src="img/corazon.svg" width="44" height="44" alt="">
+            </div>
+          </div>
+          <h1 class="tapa__nombre" data-ev="nombre">&nbsp;</h1>
+          <svg class="tapa__adorno" viewBox="0 0 120 12" aria-hidden="true">
+            <path d="M2 6h44M74 6h44" stroke="currentColor" stroke-width="1"/>
+            <path d="M60 1.5l4 4.5-4 4.5-4-4.5z" fill="currentColor"/>
+            <circle cx="50" cy="6" r="1.6" fill="currentColor"/><circle cx="70" cy="6" r="1.6" fill="currentColor"/>
+          </svg>
+          <p class="tapa__fecha" data-ev="fecha">&nbsp;</p>
+        </div>
+        <div class="tapa__dorso"></div>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="portada__abrir" id="bAbrir" data-i18n="abrir">Abrir</button>
+  <div class="portada__destello" id="destello" aria-hidden="true"></div>
+
+  <!-- Adorno dorado de las esquinas (se reutiliza 4 veces) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="flor" viewBox="0 0 60 60">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+        <path d="M4 56V18C4 10 10 4 18 4h38"/>
+        <path d="M10 50V22c0-6 5-12 12-12h28"/>
+        <path d="M18 18c6 0 10 4 10 10-5 0-10-4-10-10z"/>
+        <path d="M18 18c8-3 14-1 18 3M18 18c-3 8-1 14 3 18"/>
+      </g>
+      <circle cx="18" cy="18" r="2.2" fill="currentColor"/>
+      <circle cx="40" cy="7" r="1.4" fill="currentColor"/><circle cx="7" cy="40" r="1.4" fill="currentColor"/>
+    </symbol>
+  </svg>
 </div>

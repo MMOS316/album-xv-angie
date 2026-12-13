@@ -135,3 +135,15 @@
     P.toast.h = setTimeout(() => t.classList.remove('visible'), 3200);
   };
 })();
+
+// Si venimos de abrir el libro de la portada, la página aparece desde un destello blanco
+(function () {
+  let venir = false;
+  try { venir = sessionStorage.getItem('plus_destello') === '1'; sessionStorage.removeItem('plus_destello'); } catch (e) {}
+  if (!venir) return;
+  const d = document.createElement('div');
+  d.className = 'destello-entrada';
+  const poner = () => { document.body.appendChild(d); setTimeout(() => d.remove(), 900); };
+  if (document.body) poner(); else document.addEventListener('DOMContentLoaded', poner);
+})();
+

@@ -106,3 +106,15 @@ textarea.campo { height: 116px; padding: 14px 15px; resize: vertical; line-heigh
 /* Anillo de foco solo al navegar con teclado (no al tocar) */
 :focus:not(:focus-visible) { outline: none; }
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- Botón al menú principal (casita, arriba a la izquierda) ---------- */
+.inicio-btn {
+  position: absolute; top: 14px; left: 16px; z-index: 5; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 10px; background: #fff; color: var(--teal);
+  border: 1px solid #a3ced2; box-shadow: 0 4px 12px rgba(6, 63, 72, .14); text-decoration: none;
+}
+.inicio-btn:active { transform: scale(.94); }
+
+/* Al llegar a la siguiente página, el destello se desvanece */
+.destello-entrada { position: fixed; inset: 0; z-index: 200; background: #fff; pointer-events: none; animation: destelloSale .7s ease-out forwards; }
+@keyframes destelloSale { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }

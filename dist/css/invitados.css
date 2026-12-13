@@ -69,3 +69,7 @@ body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc)
 .listo__parcial { margin: -12px 0 16px; font: 400 12px var(--f-dm); color: #8a2433; }
 .revisa__titulo { font-size: 30px; }
 .album-card__todas { margin-bottom: 10px; }
+
+/* Contador del mensajito (máximo 50 letras) */
+.foto-fila__cuenta { display: block; margin-top: 3px; text-align: right; font: 400 10px var(--f-dm); color: var(--suave); }
+.foto-fila__cuenta.lleno { color: #b2475a; font-weight: 700; }
