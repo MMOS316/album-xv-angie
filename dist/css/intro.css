@@ -38,32 +38,44 @@
 }
 .libro { position: relative; width: 100%; aspect-ratio: 1.42 / 1; transform-style: preserve-3d; }
 
-/* Grosor de las hojas y sombra sobre la mesa */
+/* Pasta dura: tapa trasera (abajo) y el bloque de hojas que asoma entre las dos tapas */
+.libro::before {
+  content: ''; position: absolute; top: 5px; left: 3px; right: -6px; bottom: -7px; z-index: -2;
+  border-radius: 4px 7px 7px 4px;
+  background: linear-gradient(90deg, #0c5c64 0 14%, #e4e0d7 14%);
+  box-shadow: 6px 22px 30px rgba(40, 45, 45, .32), 2px 5px 8px rgba(40, 45, 45, .2);
+}
 .libro::after {
-  content: ''; position: absolute; top: 4px; bottom: -6px; left: 4px; right: -6px; z-index: -1;
-  border-radius: 3px 6px 6px 3px;
-  background: repeating-linear-gradient(0deg, #f3efe8 0 2px, #dedad2 2px 3px);
-  box-shadow: 4px 18px 26px rgba(60, 60, 60, .28), 1px 3px 6px rgba(60, 60, 60, .18);
+  content: ''; position: absolute; top: 3px; left: 14%; right: -3px; bottom: -4px; z-index: -1;
+  border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(0deg, #fbf8f1 0 1.5px, #e7e1d5 1.5px 2.5px);
+  box-shadow: inset 0 0 0 1px rgba(160, 150, 130, .25);
 }
 
-/* Lomo (franja de la izquierda con tornillos) */
+/* Lomo de tela (encuadernación de pasta dura) */
 .libro__lomo {
-  position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 12%;
-  border-radius: 3px 0 0 3px;
+  position: absolute; z-index: 3; top: 0; bottom: 0; left: 0; width: 14%;
+  border-radius: 4px 0 0 4px;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, .25), rgba(0, 0, 0, .06) 80%, rgba(0, 0, 0, .14)),
-    linear-gradient(#cfe6e8, #b9dadd);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .7), 1px 0 0 rgba(0, 0, 0, .08);
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .06) 0 1px, rgba(0, 0, 0, .05) 1px 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 1px, rgba(0, 0, 0, .04) 1px 2px),
+    linear-gradient(90deg, #0a5960 0%, #11808a 30%, #0d6c75 70%, #0a565d 100%);
+  box-shadow: inset 2px 0 3px rgba(255, 255, 255, .2), inset -1px 0 0 rgba(0, 0, 0, .25);
 }
+/* Bisagra entre el lomo y la tapa */
+.libro__lomo::after {
+  content: ''; position: absolute; top: 0; bottom: 0; right: -5px; width: 5px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .5) 60%, rgba(0, 0, 0, .06));
+}
+/* Filetes dorados del lomo */
 .libro__lomo i {
-  position: absolute; left: 34%; width: 11px; height: 11px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff8e6, #c9a86b 45%, #8a6a34 100%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+  position: absolute; left: 14%; right: 14%; height: 3px;
+  border-top: 1px solid #d8b878; border-bottom: 1px solid #d8b878; opacity: .9;
 }
-.libro__lomo i:first-child { top: 18%; } .libro__lomo i:last-child { bottom: 18%; }
+.libro__lomo i:first-child { top: 9%; } .libro__lomo i:last-child { bottom: 9%; }
 
 .libro__pagina {
-  position: absolute; top: 0; bottom: 0; left: 12%; right: 0; display: grid; place-items: center; overflow: hidden;
+  position: absolute; top: 0; bottom: 0; left: 14%; right: 0; display: grid; place-items: center; overflow: hidden;
   border-radius: 0 6px 6px 0; background: #fbf8f2;
   box-shadow: inset 14px 0 18px -12px rgba(60, 50, 30, .3);
 }
@@ -71,31 +83,43 @@
 .libro__bienvenida { position: relative; margin: 0; font: 400 44px 'Great Vibes', cursive; color: var(--teal); }
 
 .libro__tapa {
-  position: absolute; top: 0; bottom: 0; left: 12%; right: 0; z-index: 2;
+  position: absolute; top: 0; bottom: 0; left: 14%; right: 0; z-index: 2;
   transform-origin: left center; transform-style: preserve-3d;
   transition: transform 1.3s cubic-bezier(.5, 0, .25, 1);
 }
-.tapa__frente, .tapa__dorso { position: absolute; inset: 0; border-radius: 0 6px 6px 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.tapa__frente, .tapa__dorso { position: absolute; inset: 0; border-radius: 0 7px 7px 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .tapa__dorso { transform: rotateY(180deg); background: linear-gradient(90deg, #eef4f4, #f8faf9); }
 .tapa__frente {
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, .1) 0, rgba(0, 0, 0, 0) 3%, rgba(255, 255, 255, .6) 4%, rgba(255, 255, 255, 0) 7%),
-    radial-gradient(circle at 30% 20%, #ffffff, #f7f6f2 55%, #efede7 100%);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .05);
+    repeating-linear-gradient(0deg, rgba(120, 110, 90, .012) 0 1px, transparent 1px 2px),
+    repeating-linear-gradient(90deg, rgba(120, 110, 90, .01) 0 1px, transparent 1px 2px),
+    radial-gradient(circle at 28% 18%, #fffefb, #f6f3ec 55%, #ece7dc 100%);
+  /* canto de la pasta dura: luz arriba, sombra abajo y a la derecha */
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, .9),
+    inset -2px 0 0 rgba(150, 135, 105, .28),
+    inset 0 -2px 0 rgba(150, 135, 105, .32),
+    0 0 0 .5px rgba(120, 105, 80, .35);
+}
+/* Marco dorado estampado */
+.tapa__frente::before {
+  content: ''; position: absolute; inset: 6.5% 5.5%; pointer-events: none;
+  border: 1px solid rgba(184, 149, 90, .75); outline: 1px solid rgba(184, 149, 90, .45); outline-offset: 3px;
+  border-radius: 2px;
 }
 /* Aros finos */
-.tapa__aros { position: absolute; left: 50%; top: 50%; width: 78%; transform: translate(-54%, -50%); color: #7eb8bd; }
+.tapa__aros { position: absolute; left: 50%; top: 50%; width: 74%; transform: translate(-54%, -50%); color: #b8955a; }
 .tapa__texto { position: absolute; left: 50%; top: 50%; width: 70%; transform: translate(-54%, -52%); color: var(--tinta); }
-.tapa__frase { margin: 0; font: 600 clamp(7px, 1.9vw, 9.5px) var(--f-titulo); letter-spacing: .16em; text-transform: uppercase; color: #5f8f94; }
-.tapa__xv { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 3% 0 0; font: 600 clamp(16px, 4.8vw, 24px) var(--f-titulo); letter-spacing: .1em; color: #5f8f94; }
-.tapa__xv span { width: 22%; height: 1px; background: #8fc0c4; }
+.tapa__frase { margin: 0; font: 600 clamp(6.5px, 1.75vw, 9px) var(--f-titulo); letter-spacing: .14em; text-transform: uppercase; color: #9c7a44; }
+.tapa__xv { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 3% 0 0; font: 600 clamp(16px, 4.8vw, 24px) var(--f-titulo); letter-spacing: .1em; color: #9c7a44; }
+.tapa__xv span { width: 22%; height: 1px; background: #c4a46c; }
 .tapa__nombre {
   margin: 0; font: 400 clamp(40px, 12vw, 62px)/1.05 'Great Vibes', var(--f-serif); color: var(--teal-osc);
   text-shadow: 1px 1px 0 #fff, 2px 2px 0 #fff, 3px 4px 5px rgba(6, 63, 72, .3);
 }
-.tapa__fecha { margin: 6% 0 0; font: 400 clamp(8px, 2.2vw, 11px) var(--f-titulo); letter-spacing: .06em; color: #5f8f94; }
-.tapa__flores { position: absolute; right: 2%; bottom: -3%; width: 33%; height: auto; filter: drop-shadow(0 3px 4px rgba(6, 63, 72, .15)); }
+.tapa__fecha { margin: 8% 0 0; font: 600 clamp(7.5px, 2vw, 10px) var(--f-titulo); letter-spacing: .16em; text-transform: uppercase; color: #9c7a44; }
+.tapa__flores { position: absolute; right: 3%; bottom: 1%; width: 31%; height: auto; filter: drop-shadow(0 3px 4px rgba(6, 63, 72, .15)); }
 
 /* Botón Abrir */
 .portada__abrir {
