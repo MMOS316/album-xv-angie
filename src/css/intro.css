@@ -94,7 +94,7 @@
   margin: 0; font: 400 clamp(40px, 12vw, 62px)/1.05 'Great Vibes', var(--f-serif); color: var(--teal-osc);
   text-shadow: 1px 1px 0 #fff, 2px 2px 0 #fff, 3px 4px 5px rgba(6, 63, 72, .3);
 }
-.tapa__fecha { margin: 1% 0 0; font: 400 clamp(8px, 2.2vw, 11px) var(--f-titulo); letter-spacing: .06em; color: #5f8f94; }
+.tapa__fecha { margin: 6% 0 0; font: 400 clamp(8px, 2.2vw, 11px) var(--f-titulo); letter-spacing: .06em; color: #5f8f94; }
 .tapa__flores { position: absolute; right: 2%; bottom: -3%; width: 33%; height: auto; filter: drop-shadow(0 3px 4px rgba(6, 63, 72, .15)); }
 
 /* Botón Abrir */
