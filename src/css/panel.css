@@ -63,3 +63,14 @@ body.panel { background: #073e44; color: #fff; }
 .interruptor input:checked + .interruptor__pista { background: #09a9b5; }
 .interruptor input:checked + .interruptor__pista::after { transform: translateX(20px); }
 .interruptor input:focus-visible + .interruptor__pista { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Foto de fondo de los momentos */
+.fondo-panel { display: flex; align-items: center; gap: 16px; margin: 0 0 20px; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, .06); }
+.fondo-panel__vista { flex: 0 0 120px; height: 84px; border-radius: 10px; overflow: hidden; display: grid; place-items: center; background: rgba(255, 255, 255, .1) center / cover no-repeat; font: 400 12px var(--f-texto); color: rgba(255, 255, 255, .6); }
+.fondo-panel__vista.con-foto span { display: none; }
+.fondo-panel__vista.con-foto { filter: blur(1.5px); }
+.fondo-panel__texto { display: flex; flex-direction: column; gap: 4px; font: 400 13px var(--f-texto); }
+.fondo-panel__texto span { opacity: .75; }
+.fondo-panel__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.fondo-panel__subir { cursor: pointer; }
+@media (max-width: 560px) { .fondo-panel { flex-direction: column; align-items: stretch; } .fondo-panel__vista { flex-basis: auto; height: 120px; } }

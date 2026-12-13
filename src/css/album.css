@@ -37,8 +37,19 @@ body.album { background: var(--album-fondo); }
 
 /* ---------- Tablero de polaroids ---------- */
 .tablero {
-  position: relative; margin-top: 22px; min-height: 580px; border-radius: 16px; overflow: hidden;
-  background: linear-gradient(180deg, #e0f2f3, #bfdde1); transition: height .6s ease;
+  position: relative; margin-top: 22px; border-radius: 16px; overflow: hidden; isolation: isolate;
+  height: clamp(480px, 74vh, 720px);          /* tamaño fijo: no crece al mover las fotos */
+  --pw: clamp(118px, 38vw, 150px);
+  background: linear-gradient(180deg, #e0f2f3, #bfdde1);
+}
+/* Foto de la quinceañera de fondo, borrosa para no robar atención */
+.tablero__fondo {
+  position: absolute; inset: -30px; z-index: -1; width: calc(100% + 60px); height: calc(100% + 60px);
+  object-fit: cover; filter: blur(9px) saturate(.9); opacity: .6; pointer-events: none;
+}
+.tablero::before { /* velo claro encima de la foto */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(232, 246, 247, .35), rgba(200, 228, 231, .45));
 }
 .polaroid {
   position: absolute; left: 0; top: 0; width: var(--pw, 150px); height: calc(var(--pw, 150px) * 1.4); margin: 0;
@@ -59,7 +70,6 @@ body.album { background: var(--album-fondo); }
 .polaroid__reac:empty { display: none; }
 .polaroid__pie { position: absolute; left: 4px; right: 4px; top: 69.5%; margin: 0; text-align: center; font: 700 calc(var(--pw, 150px) * .12) var(--f-mano); color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .polaroid__linea { position: absolute; left: 8px; right: 8px; top: 89.5%; margin: 0; font: 400 10px var(--f-dm); letter-spacing: .06em; color: var(--tinta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.polaroid__cinta { position: absolute; left: 50%; top: -10px; width: 62px; height: 20px; margin-left: -31px; background: rgba(216, 184, 127, .85); }
 .polaroid__lugar { position: absolute; top: -12px; left: -8px; padding: 3px 8px; border-radius: 4px; background: var(--teal); color: #fff; font: 700 10px var(--f-dm); transform: rotate(-6deg); }
 
 .tablero__vacio { position: absolute; inset: 0; display: grid; place-items: center; padding: 30px; text-align: center; font: 600 28px/1.1 var(--f-titulo); color: var(--tinta); }
@@ -86,6 +96,9 @@ body.album { background: var(--album-fondo); }
 @media (min-width: 640px) {
   .tablero { --pw: 170px; }
 }
+@media (min-width: 1024px) {
+  .tablero { --pw: 190px; height: clamp(560px, 76vh, 820px); }
+}
 
 /* Barra bajo la cabecera: Volver y música */
 .album__barra { position: relative; height: 48px; margin-top: 4px; }
@@ -95,4 +108,12 @@ body.album { background: var(--album-fondo); }
 
 @media (prefers-reduced-motion: reduce) {
   .polaroid.anim, .polaroid.sale { transition: none; }
+}
+
+@media (max-width: 374px) {
+  .cab-album { height: 104px; }
+  .cab-album__titulo { top: 64px; left: 50px; }
+  .cab-album__nombre { top: 72px; left: 50px; font-size: 26px; }
+  .cab-album .inicio-btn { top: 60px; }
+  .chip { font-size: 11px; padding: 0 4px; }
 }

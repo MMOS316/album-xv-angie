@@ -31,11 +31,18 @@
 
   const avisar = (id) => document.dispatchEvent(new CustomEvent('reaccion', { detail: { id } }));
 
+  // Una sola reacción por persona en cada foto: si elige otra, la anterior se quita
   R.alternar = async (id, e) => {
+    const otra = (R.mias[id] || []).find((x) => x !== e);
+    if (otra && !R.esMia(id, e)) await cambiar(id, otra, false);
+    return cambiar(id, e, !R.esMia(id, e));
+  };
+
+  async function cambiar(id, e, activo) {
     const k = id + '|' + e;
     if (enCurso.has(k)) return;
     const m = new Set(R.mias[id] || []);
-    const activo = !m.has(e);
+    if (activo === m.has(e)) return;
     const aplicar = (on) => {
       on ? m.add(e) : m.delete(e);
       R.mias[id] = [...m];
@@ -56,5 +63,5 @@
     }
     enCurso.delete(k);
     avisar(id);
-  };
+  }
 })();

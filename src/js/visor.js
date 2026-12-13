@@ -32,7 +32,7 @@
     titulo.textContent = it.pie || I18N.t('visorTitulo');
     titulo.classList.toggle('largo', (it.pie || '').length > 22);
     $('#visorPie').textContent = it.invitado ? I18N.t('por', { nombre: it.invitado }) : '✨';
-    $('#visorPor').textContent = PLUS.hora(it.t);
+    $('#visorPor').textContent = '';   // la hora solo se ve en el panel
     pintarReacciones();
   }
 

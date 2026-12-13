@@ -90,6 +90,7 @@ function doPost(e) {
       case 'moderar': validarClave_(d.clave); return moderar_(d.id, d.estado);
       case 'moderarMensaje': validarClave_(d.clave); return moderarMensaje_(d.id, d.estado);
       case 'borrar': validarClave_(d.clave); return borrar_(d.id);
+      case 'subirFondo': validarClave_(d.clave); return subirFondo_(d);
       case 'borrarMensaje': validarClave_(d.clave); return borrarMensaje_(d.id);
       case 'reaccionar': return reaccionar_(d);
       case 'ajuste': validarClave_(d.clave); return guardarAjuste_(d.nombre, d.valor);
@@ -174,6 +175,7 @@ function eventoPublico_() {
     reacciones: EVENTO.reacciones,
     mostrarTodas: ajuste_('mostrarTodas', EVENTO.mostrarTodas),
     fotoPrincipal: ajuste_('fotoPrincipal', ''),
+    fondoMomentos: ajuste_('fondoMomentos', ''),
   };
 }
 
@@ -261,8 +263,19 @@ function borrar_(id) {
   return { id: id, borrada: true };
 }
 
+// Foto de fondo del tablero de momentos: se guarda en Drive pero no sale en el álbum
+function subirFondo_(d) {
+  const r = subir_(Object.assign({}, d, { invitado: 'Fondo', pie: '' }));
+  const h = hoja_('Fotos');
+  const celda = h.getRange('A:A').createTextFinder(r.id).matchEntireCell(true).findNext();
+  if (celda) h.getRange(celda.getRow(), COLS.indexOf('estado') + 1).setValue('fondo');
+  CacheService.getScriptCache().remove('lista');
+  guardarAjuste_('fondoMomentos', r.id);
+  return { id: r.id };
+}
+
 // ------------------------------ Ajustes del panel ------------------------------
-const AJUSTES_PERMITIDOS = ['mostrarTodas', 'fotoPrincipal'];
+const AJUSTES_PERMITIDOS = ['mostrarTodas', 'fotoPrincipal', 'fondoMomentos'];
 function ajustes_() {
   try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('AJUSTES') || '{}'); } catch (err) { return {}; }
 }
@@ -273,7 +286,7 @@ function ajuste_(nombre, porDefecto) {
 function guardarAjuste_(nombre, valor) {
   if (AJUSTES_PERMITIDOS.indexOf(nombre) < 0) throw new Error('Ajuste inválido');
   const a = ajustes_();
-  a[nombre] = nombre === 'fotoPrincipal' ? String(valor || '').replace(/[^\w-]/g, '').slice(0, 80) : !!valor;
+  a[nombre] = (nombre === 'fotoPrincipal' || nombre === 'fondoMomentos') ? String(valor || '').replace(/[^\w-]/g, '').slice(0, 80) : !!valor;
   PropertiesService.getScriptProperties().setProperty('AJUSTES', JSON.stringify(a));
   return { nombre: nombre, valor: a[nombre] };
 }
@@ -344,6 +357,12 @@ function reaccionar_(d) {
     const celda = h.getRange('A:A').createTextFinder(clave).matchEntireCell(true).findNext();
     if (celda) h.getRange(celda.getRow(), 5, 1, 2).setValues([[activo, new Date()]]);
     else if (activo) h.appendRow([clave, foto, persona, emoji, true, new Date()]);
+    if (activo) {   // una sola reacción por persona: se apagan las otras de esa foto
+      EVENTO.reacciones.filter(x => x !== emoji).forEach(x => {
+        const otra = h.getRange('A:A').createTextFinder(foto + '|' + persona + '|' + x).matchEntireCell(true).findNext();
+        if (otra) h.getRange(otra.getRow(), 5, 1, 2).setValues([[false, new Date()]]);
+      });
+    }
   } finally { lock.releaseLock(); }
   CacheService.getScriptCache().remove('reac');
   const todos = conteos_();
@@ -371,7 +390,7 @@ function conteos_() {
 
 function datosAdmin_() {
   return {
-    archivos: filas_(),
+    archivos: filas_().filter(f => f.estado !== 'fondo'),
     mensajes: mensajes_(),
     reacciones: conteos_(),
     carpetaUrl: carpeta_().getUrl(),

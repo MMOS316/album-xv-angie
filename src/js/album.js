@@ -15,7 +15,7 @@
   // ---------- Datos ----------
   const aItem = (a) => ({ id: a.id, t: a.t, video: a.video, invitado: a.invitado || '', pie: a.pie || '' });
   const textoPie = (it) => it.pie || it.invitado || '✨';
-  const textoLinea = (it) => (it.pie && it.invitado ? it.invitado + ' · ' : '') + PLUS.hora(it.t);
+  const textoLinea = (it) => (it.pie && it.invitado ? it.invitado : '');   // la hora solo se ve en el panel
 
   function visibles() {
     if (vista === 'queridas') return items.filter((it) => REAC.total(it.id) > 0).sort((a, b) => REAC.total(b.id) - REAC.total(a.id) || b.t - a.t);
@@ -56,7 +56,6 @@
       const r = document.createElement('span'); r.className = 'polaroid__reac'; r.textContent = REAC.resumen(it.id); el.appendChild(r);
       const pie = document.createElement('p'); pie.className = 'polaroid__pie'; pie.textContent = textoPie(it); el.appendChild(pie);
       const ln = document.createElement('p'); ln.className = 'polaroid__linea'; ln.textContent = textoLinea(it); el.appendChild(ln);
-      if (k % 3 === 2) { const c = document.createElement('span'); c.className = 'polaroid__cinta'; el.appendChild(c); }
       if (vista === 'queridas' && k < 3) { const l = document.createElement('span'); l.className = 'polaroid__lugar'; l.textContent = (k + 1) + '°'; el.appendChild(l); }
       tablero.appendChild(el);
       arrastrable(el, it);
@@ -80,35 +79,36 @@
     if (W < 520) cols = 2;
     const celda = (W - PAD * 2) / cols;
     const ordenado = modo !== 'suelto';
+    const H = tablero.clientHeight, filas = Math.max(1, Math.ceil(vis.length / cols));
+    const paso = filas > 1 ? (H - ph - 34) / (filas - 1) : 0;   // todas caben en el tablero (se enciman si hace falta)
     vis.forEach((it, k) => {
       const col = k % cols, fila = Math.floor(k / cols);
       let x, y, r;
       if (ordenado) {
         x = PAD + col * celda + (celda - pw) / 2;
-        y = PAD + 6 + fila * (ph + gap);
+        y = PAD + 6 + fila * Math.min(ph + gap, paso);
         r = k % 2 ? 2 : -2;
       } else {
         // sueltas y encimadas, como en la pantalla 05
         x = PAD + col * celda + (celda - pw) / 2 + (Math.random() - 0.5) * Math.max(20, celda - pw + 16);
-        y = PAD + 14 + fila * ph * 0.97 + (col % 2) * ph * 0.2 + (Math.random() - 0.5) * 24;
+        y = 14 + fila * paso + (col % 2 ? 1 : -1) * Math.min(24, paso * 0.15) + (Math.random() - 0.5) * 20;
         r = (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 4);
       }
-      pos[it.id] = { x: x / W, y: Math.max(14, y), r };
+      pos[it.id] = { x: x / W, y: Math.min(Math.max(14, y), H - ph - 20), r };
     });
     aplicar(true);
   }
 
   function aplicar(animar) {
     const { W, pw, ph } = medidas();
-    let maxY = 0;
+    const H = tablero.clientHeight;
     $$('.polaroid', tablero).forEach((el) => {
       const p = pos[el.dataset.id]; if (!p) return;
       if (animar) { el.classList.add('anim'); setTimeout(() => el.classList.remove('anim'), 750); }
       const x = Math.min(Math.max(p.x * W, 4), W - pw - 4);
+      p.y = Math.min(Math.max(p.y, 4), H - ph - 12);
       el.style.transform = `translate(${x}px,${p.y}px) rotate(${p.r}deg)`;
-      maxY = Math.max(maxY, p.y + ph);
     });
-    tablero.style.height = Math.max(580, maxY + 40) + 'px';
   }
 
   function arrastrable(el, it) {
@@ -163,6 +163,10 @@
     }
     requestAnimationFrame(flotar);
   }
+
+  // Si cambia el tamaño de la pantalla (girar el celular), se reacomodan dentro del tablero
+  let tRes;
+  addEventListener('resize', () => { clearTimeout(tRes); tRes = setTimeout(() => { if (items.length) acomodar(vista === 'queridas' ? 'rejilla' : 'suelto'); }, 200); });
 
   // ---------- Botones ----------
   $('#bQueridas').onclick = () => { vista = vista === 'queridas' ? 'tanda' : 'queridas'; flotando = true; pintar(); };
@@ -227,6 +231,11 @@
     I18N.aplicar();
     PLUS.pintarEvento(EV);
     if (EV.reacciones && EV.reacciones.length) REAC.lista = EV.reacciones;
+    if (EV.fondoMomentos) {   // foto de la quinceañera de fondo (se elige en el panel)
+      const f = $('#tableroFondo');
+      f.onload = () => f.classList.remove('oculto');
+      PLUS.foto(f, EV.fondoMomentos, 1000);
+    }
     ponerFrases();
     $('#bVerAlbum').classList.toggle('oculto', !EV.mostrarTodas);
 

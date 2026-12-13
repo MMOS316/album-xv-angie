@@ -160,3 +160,13 @@
   .musica__btn.sonando::after { animation: none; }
   .libro__escena, .libro, .libro__tapa { transition: none; }
 }
+
+/* Pantallas grandes: el álbum más grande sobre la mesa */
+@media (min-width: 900px) {
+  .libro__escena { width: min(56vw, 620px); }
+}
+/* Celular acostado (poca altura) */
+@media (max-height: 520px) {
+  .portada { gap: 14px; padding-top: 64px; }
+  .libro__escena { width: min(62vh * 1.42, 80vw); }
+}

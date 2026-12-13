@@ -18,6 +18,7 @@
       : ev.revelado ? 'El álbum ya está revelado' : 'El álbum se revela el ' + PLUS.fechaLarga(ev.revelarDesde);
     $('#swTodas').checked = !!ev.mostrarTodas;
     principal = ev.fotoPrincipal || '';
+    pintarFondo(ev.fondoMomentos || '');
     $('#aCarpeta').href = datos.carpetaUrl;
     $('#aHoja').href = datos.hojaUrl;
     pintar();
@@ -135,6 +136,34 @@
     };
     return b;
   }
+
+  // ---------- Foto de fondo del tablero de momentos ----------
+  function pintarFondo(id) {
+    const v = $('#fondoVista');
+    v.classList.toggle('con-foto', !!id);
+    v.style.backgroundImage = id ? 'url("' + PLUS.urlFoto(id, 400) + '")' : '';
+    $('#bQuitarFondo').disabled = !id;
+  }
+  $('#fondoArchivo').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    const v = $('#fondoVista'); v.style.opacity = '.4';
+    try {
+      const { blob, tipo } = await FOTOS.comprimir(f, false);
+      const r = await PLUS.reintentar(async () => PLUS.post({ accion: 'subirFondo', clave, tipo, nombre: f.name, base64: await FOTOS.aBase64(blob) }));
+      pintarFondo(r.id);
+      try { sessionStorage.removeItem('evento_' + PLUS.slug); } catch (er) {}
+      PLUS.toast('Listo: ya sale de fondo en los momentos');
+    } catch (er) { PLUS.toast('No se pudo subir: ' + er.message); }
+    v.style.opacity = '';
+  };
+  $('#bQuitarFondo').onclick = async () => {
+    try {
+      await PLUS.reintentar(() => PLUS.post({ accion: 'ajuste', clave, nombre: 'fondoMomentos', valor: '' }));
+      pintarFondo('');
+      PLUS.toast('Se quitó la foto de fondo');
+    } catch (er) { PLUS.toast('No se pudo quitar: ' + er.message); }
+  };
 
   // La foto redonda de "Ver el álbum"
   async function ponerPrincipal(id, b) {

@@ -73,3 +73,7 @@ body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc)
 /* Contador del mensajito (máximo 50 letras) */
 .foto-fila__cuenta { display: block; margin-top: 3px; text-align: right; font: 400 10px var(--f-dm); color: var(--suave); }
 .foto-fila__cuenta.lleno { color: #b2475a; font-weight: 700; }
+
+@media (max-width: 374px) {
+  .fiesta { margin: 0 -12px; }
+}

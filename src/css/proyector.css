@@ -27,3 +27,8 @@ body.proyector { margin: 0; height: 100vh; overflow: hidden; background: var(--t
 .proy__clave { display: flex; gap: 10px; margin-top: 10px; }
 .proy__clave input { width: 260px; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; font: 400 16px var(--f-texto); text-align: center; }
 .proy__clave button { height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #fff; color: var(--teal); font: 700 15px var(--f-texto); cursor: pointer; }
+
+/* Pantalla vertical (celular o tablet): el QR más chico para no tapar el texto */
+@media (orientation: portrait) {
+  .proy__qr { width: clamp(110px, 26vw, 200px); bottom: auto; top: 2vh; }
+}

@@ -52,6 +52,19 @@
       <span>Mostrar el botón <b>“Ver álbum”</b> (foto principal + cuadrícula) en los momentos</span>
     </label>
 
+    <!-- Foto de fondo del tablero de momentos -->
+    <div class="fondo-panel">
+      <div class="fondo-panel__vista" id="fondoVista"><span>Sin foto</span></div>
+      <div class="fondo-panel__texto">
+        <b>Foto de fondo de los momentos</b>
+        <span>Una foto de la quinceañera que se ve borrosa detrás de las polaroids.</span>
+        <div class="fondo-panel__btns">
+          <label class="panel__accion fondo-panel__subir">Subir foto<input type="file" accept="image/*" id="fondoArchivo" hidden></label>
+          <button class="panel__accion" id="bQuitarFondo">Quitar</button>
+        </div>
+      </div>
+    </div>
+
     <div class="pestanas" id="pestanas">
       <button class="pestana activa" data-f="todas">Todas</button>
       <button class="pestana" data-f="pendiente">Por aprobar</button>
@@ -69,6 +82,7 @@
   <script src="js/config.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/fotos.js"></script>
   <script src="js/panel.js"></script>
 </body>
 </html>
