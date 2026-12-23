@@ -4,13 +4,13 @@
 body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc) 0, var(--teal) 844px) no-repeat; }
 
 /* ---------- Cabecera de la fiesta ---------- */
-.fiesta { position: relative; height: 284px; margin: 0 -18px; text-align: center; color: var(--claro); overflow: hidden; }
+.fiesta { position: relative; height: 308px; margin: 0 -18px; text-align: center; color: var(--claro); overflow: hidden; }
 .fiesta__mandala { position: absolute; left: 50%; top: -190px; transform: translateX(-50%); pointer-events: none; }
-.fiesta__titulo { position: absolute; left: 0; right: 0; top: 64px; margin: 0; font: 600 11px var(--f-texto); letter-spacing: 3.2px; color: var(--claro-sub); }
-.fiesta__nombre { position: absolute; left: 0; right: 0; top: 83px; margin: 0; font: italic 400 80px/96px var(--f-serif); color: var(--claro); }
-.fiesta__fecha { position: absolute; left: 0; right: 0; top: 184px; margin: 0; font: 400 13px var(--f-texto); }
-.fiesta__linea { position: absolute; left: 50%; top: 211px; width: 80px; height: 1px; margin-left: -40px; background: var(--linea); }
-.fiesta__mensaje { position: absolute; left: 30px; right: 30px; top: 230px; margin: 0; font: 400 15px/1.5 var(--f-texto); }
+.fiesta__titulo { position: absolute; left: 0; right: 0; top: 88px; margin: 0; font: 600 11px var(--f-texto); letter-spacing: 3.2px; color: var(--claro-sub); }
+.fiesta__nombre { position: absolute; left: 0; right: 0; top: 107px; margin: 0; font: italic 400 80px/96px var(--f-serif); color: var(--claro); }
+.fiesta__fecha { position: absolute; left: 0; right: 0; top: 208px; margin: 0; font: 400 13px var(--f-texto); }
+.fiesta__linea { position: absolute; left: 50%; top: 235px; width: 80px; height: 1px; margin-left: -40px; background: var(--linea); }
+.fiesta__mensaje { position: absolute; left: 30px; right: 30px; top: 254px; margin: 0; font: 400 15px/1.5 var(--f-texto); }
 
 /* ---------- 01 · Tarjeta de inicio (translúcida, como en el diseño) ---------- */
 .inicio { margin-top: 0; background: #fff; box-shadow: 0 12px 30px rgba(3, 40, 46, .22); }
