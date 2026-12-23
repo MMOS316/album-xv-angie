@@ -45,3 +45,25 @@
 @media (max-height: 760px) {
   .visor__columna { min-height: 760px; }
 }
+
+/* =========================================================
+   Estilo "Marfil + noche" en el visor
+   ========================================================= */
+.visor { background: var(--noche-3); }
+.visor__velo { background: radial-gradient(100% 70% at 50% 30%, rgba(13, 66, 72, .72) 0%, rgba(6, 34, 38, .88) 100%); }
+.visor__titulo { font: 400 40px/1.1 var(--f-vibes); color: var(--oro-claro); }
+.visor__titulo.largo { font-size: 30px; }
+.visor__contador { font: 600 11px var(--f-texto); letter-spacing: 2px; color: rgba(233, 207, 152, .85); }
+.visor__papel { background: #fbf7ee; }
+.visor__hoja { background: #fff; }
+.visor__foto { background: #eee6d6; }
+.visor__pie { font: 400 30px/31px var(--f-vibes); color: var(--verde-m); }
+.visor__por { font-family: var(--f-texto); color: #6e6a5e; }
+.reac { border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(233, 207, 152, .45); color: #fff; font: 600 15px var(--f-texto); }
+.reac.activa { background: var(--oro-claro); border-color: var(--oro-claro); color: var(--noche); }
+.visor__btn { border-radius: 999px; font-family: var(--f-texto); }
+.visor__btn--teal { background: transparent; border: 1px solid var(--oro); color: var(--oro-claro); }
+.visor__btn--claro { background: var(--papel-m); color: var(--noche); border-color: var(--oro); }
+.visor .idioma { width: auto; height: auto; gap: 6px; padding: 0; background: transparent; border: 0; }
+.visor .idioma__op { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; background: transparent; color: #fff; border: 1px solid rgba(233,207,152,.45); }
+.visor .idioma__op.activo { background: var(--oro-claro); color: var(--noche); border-color: var(--oro-claro); font-weight: 700; }

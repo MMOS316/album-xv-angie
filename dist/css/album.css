@@ -117,3 +117,70 @@ body.album { background: var(--album-fondo); }
   .cab-album .inicio-btn { top: 60px; }
   .chip { font-size: 11px; padding: 0 4px; }
 }
+
+/* =========================================================
+   Estilo "Marfil + noche"
+   ========================================================= */
+body.album { background: var(--marfil); }
+.cab-album {
+  height: auto; margin: 0 -16px; padding: 78px 20px 26px; text-align: center; color: #fff;
+  background: var(--cielo-noche); border-radius: 0 0 30px 30px;
+}
+.cab-album .idioma { right: 16px; }
+.cab-album .inicio-btn { left: 16px; top: 14px; }
+.cab-album__titulo { position: static; margin: 0; font: 600 10px var(--f-texto); letter-spacing: 3px; text-transform: uppercase; color: var(--oro-claro); }
+.cab-album__nombre { position: static; margin: 8px 0 10px; font: 400 44px/1.1 var(--f-vibes); color: #fff; }
+
+.album__barra { height: 44px; margin-top: 14px; }
+.album__volver {
+  top: 0 !important; height: 40px; padding: 0 20px; background: var(--papel-m); border: 1px solid var(--oro);
+  border-radius: 999px; font: 600 12px var(--f-texto); color: var(--noche);
+}
+
+.frases { margin-top: 4px; background: var(--papel-m); border: 1px solid var(--borde-m); border-radius: 18px; }
+.frases__comilla { color: var(--oro); }
+.frases__texto { font: 400 28px/1.15 var(--f-vibes); color: var(--verde-m); }
+.frases__texto.largo { font-size: 24px; }
+.frases__autor { font: 600 11px var(--f-texto); color: var(--oro-osc); }
+.frases__btn { background: var(--marfil); border: 1px solid var(--borde-m); color: var(--noche); }
+.frases__num { color: var(--oro-osc); }
+
+.herramientas__pista { font: 400 12px var(--f-texto); color: #6e6a5e; text-align: center; }
+.chip { height: 40px; border-radius: 999px; background: var(--papel-m); border: 1px solid var(--borde-m); font: 600 12px var(--f-texto); color: var(--noche); }
+.chip.activo { background: var(--noche); border-color: var(--noche); color: var(--oro-claro); }
+
+.tablero { border-radius: 22px; border: 1px solid var(--borde-m); background: linear-gradient(180deg, #f3ede1, #e9e1d0); }
+.tablero::before { background: linear-gradient(180deg, rgba(247, 243, 234, .40), rgba(239, 232, 218, .50)); }
+.polaroid { background: #fff; filter: drop-shadow(0 10px 10px rgba(60, 45, 25, .22)); }
+.polaroid.arrastrando { filter: drop-shadow(0 18px 18px rgba(60, 45, 25, .32)); }
+.polaroid__foto, .cuadricula__foto, .principal__aro { background: #eee6d6; }
+.polaroid__reac { border-radius: 999px; background: var(--papel-m); border: 1px solid var(--borde-m); font: 600 10px var(--f-texto); color: var(--noche); }
+.polaroid__pie { font: 400 calc(var(--pw, 150px) * .135) var(--f-vibes); color: var(--verde-m); }
+.polaroid__lugar { background: var(--oro-claro); color: var(--noche); border-radius: 999px; }
+.tablero__vacio { font: 400 38px/1.1 var(--f-vibes); color: var(--verde-m); }
+.tablero__vacio small { font-family: var(--f-texto); color: #6e6a5e; }
+
+.album__btnAlbum, .todas__btn {
+  width: auto; height: 50px; margin: 16px auto 0; padding: 0 28px; border-radius: 999px;
+  background: var(--oro-claro); color: var(--noche); box-shadow: 0 10px 22px rgba(11, 59, 65, .2);
+}
+.album__btnAlbum:not(.oculto) { display: flex; width: fit-content; }
+.album__btnAlbum img, .todas__btn img { filter: brightness(0) saturate(100%) invert(17%) sepia(28%) saturate(1500%) hue-rotate(150deg); }
+.ver-mas { border-radius: 999px; background: var(--noche); color: #fff; box-shadow: 0 0 0 2px var(--oro); }
+.ver-mas img { filter: brightness(0) invert(88%) sepia(25%) saturate(600%) hue-rotate(350deg); }
+.album__total { font-family: var(--f-texto); color: var(--oro-osc); letter-spacing: .04em; }
+
+.revelando { background: var(--cielo-noche); border: 0; box-shadow: 0 0 0 2px var(--oro); border-radius: 22px; }
+.revelando__titulo { font: 400 42px/1.15 var(--f-vibes); }
+.revelando__reloj { font: 600 46px var(--f-texto); letter-spacing: .06em; color: var(--oro-claro); }
+.revelando__texto { font-family: var(--f-texto); color: rgba(255, 255, 255, .8); }
+
+@media (max-width: 374px) {
+  .cab-album { height: auto; }
+  .cab-album__titulo { position: static; }
+  .cab-album__nombre { position: static; font-size: 38px; }
+  .cab-album .inicio-btn { top: 14px; left: 10px; }
+}
+/* (album.html también carga todas.css: estas van con más peso) */
+.album .album__volver { position: absolute; left: 0; background: var(--papel-m); border: 1px solid var(--oro); color: var(--noche); }
+.album .album__btnAlbum { margin: 16px auto 0; }

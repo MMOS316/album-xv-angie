@@ -170,3 +170,21 @@
   .portada { gap: 14px; padding-top: 64px; }
   .libro__escena { width: min(62vh * 1.42, 80vw); }
 }
+
+/* =========================================================
+   Estilo "Marfil + noche" en la portada
+   ========================================================= */
+.portada__idiomas { background: rgba(255, 253, 248, .85); border-color: var(--borde-m); }
+.portada__idioma { color: var(--noche); }
+.portada__idioma.activo { background: var(--noche); color: var(--oro-claro); }
+.libro::before { background: linear-gradient(90deg, var(--noche-3) 0 14%, #e9e2d2 14%); }
+.libro__lomo {
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 1px, rgba(0, 0, 0, .06) 1px 2px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .04) 0 1px, rgba(0, 0, 0, .05) 1px 2px),
+    linear-gradient(90deg, var(--noche-3) 0%, var(--noche-2) 38%, var(--noche) 72%, var(--noche-3) 100%);
+}
+.libro__lomo i { border-color: var(--oro); }
+.libro__bienvenida { color: var(--verde-m); }
+.tapa__nombre { color: var(--verde-m); }
+.portada__abrir { background: var(--noche); color: #fff; box-shadow: 0 0 0 2px var(--oro), 0 12px 26px rgba(11, 59, 65, .3); }

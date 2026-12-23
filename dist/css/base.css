@@ -24,6 +24,13 @@
   --f-texto: 'Montserrat', system-ui, sans-serif;
   --f-dm: 'DM Sans', system-ui, sans-serif;
   --f-mano: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* Estilo "Marfil + noche" */
+  --marfil: #f7f3ea; --papel-m: #fffdf8; --borde-m: #e6dbc2;
+  --oro: #c9ad74; --oro-claro: #e9cf98; --oro-osc: #8a6a35;
+  --noche: #0b3b41; --noche-2: #0f525a; --noche-3: #082f34; --verde-m: #0b5a62;
+  --f-vibes: 'Great Vibes', cursive;
+  --cielo-noche: radial-gradient(120% 80% at 50% 0%, var(--noche-2) 0%, var(--noche) 60%, var(--noche-3) 100%);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -125,4 +132,18 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 2px s
   .idioma__op { height: 28px; font-size: 11px; }
   .inicio-btn { left: 10px; width: 36px; height: 36px; }
   .columna { padding-left: 12px; padding-right: 12px; }
+}
+
+/* ---------- Piezas del estilo Marfil + noche ---------- */
+.adorno { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.adorno::before, .adorno::after { content: ''; width: 44px; height: 1px; background: var(--oro); }
+.adorno i { width: 6px; height: 6px; transform: rotate(45deg); background: var(--oro); }
+/* Casita e idioma sobre una cabecera de noche */
+.sobre-noche .inicio-btn { border-radius: 50%; width: 44px; height: 44px; background: transparent; color: var(--oro-claro); border: 1px solid rgba(233,207,152,.45); box-shadow: none; }
+.sobre-noche .idioma { width: auto; height: auto; gap: 6px; padding: 0; background: transparent; border: 0; top: 16px; }
+.sobre-noche .idioma__op { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; background: transparent; color: #fff; border: 1px solid rgba(233,207,152,.45); }
+.sobre-noche .idioma__op.activo { background: var(--oro-claro); color: var(--noche); border-color: var(--oro-claro); font-weight: 700; }
+@media (max-width: 374px) {
+  .sobre-noche .idioma { right: 10px; }
+  .sobre-noche .idioma__op { height: 36px; padding: 0 12px; }
 }

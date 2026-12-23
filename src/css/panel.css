@@ -74,3 +74,50 @@ body.panel { background: #073e44; color: #fff; }
 .fondo-panel__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .fondo-panel__subir { cursor: pointer; }
 @media (max-width: 560px) { .fondo-panel { flex-direction: column; align-items: stretch; } .fondo-panel__vista { flex-basis: auto; height: 120px; } }
+
+/* =========================================================
+   Estilo "Marfil + noche" en el panel (sobrio: es una herramienta)
+   ========================================================= */
+body.panel { background: var(--marfil); color: #1f3b3f; }
+.panel .contenedor { padding-top: 0; }
+.panel h1 { font: 400 48px/1.1 var(--f-vibes); color: #fff; }
+.panel__cabeza {
+  margin: 0 -24px 22px; padding: 26px 24px 22px; border-radius: 0 0 24px 24px; background: var(--cielo-noche); color: #fff;
+}
+.panel__cabeza .panel__sub { margin: 4px 0 0; color: var(--oro-claro); letter-spacing: .04em; }
+.panel__sub { color: #6e6a5e; }
+
+.stat, .interruptor, .fondo-panel, .mensaje { background: var(--papel-m); border: 1px solid var(--borde-m); }
+.stat b { color: var(--verde-m); }
+.stat span, .fondo-panel__texto span, .mensaje__meta, .pfoto__meta, .pfoto__reac, .panel__vacio { color: #6e6a5e; opacity: 1; }
+.panel__accion { border-color: var(--oro); color: var(--noche); background: var(--papel-m); }
+.pestana { background: var(--papel-m); border: 1px solid var(--borde-m); color: var(--noche); }
+.pestana.activa { background: var(--noche); border-color: var(--noche); color: var(--oro-claro); }
+
+.pfoto { background: var(--papel-m); border: 1px solid var(--borde-m); }
+.pfoto__img { background: #eee6d6; }
+.pfoto__pie { color: #1f3b3f; }
+.pfoto__chip--pendiente { background: var(--oro-claro); color: var(--noche); }
+.pfoto__chip--oculta { background: #efe3c8; color: var(--oro-osc); }
+.pbtn { border-radius: 999px; }
+.pbtn--ocultar { background: transparent; border: 1px solid var(--noche); color: var(--noche); }
+.pbtn--mostrar { background: var(--noche); color: #fff; }
+.pbtn--borrar { border-color: #d9a3a9; background: #f6e3e3; color: #8a2433; }
+.pbtn--borrar.armado { background: #8a2433; border-color: #8a2433; color: #fff; }
+.pbtn--principal { border-color: var(--oro); color: var(--oro-osc); }
+.pbtn--principal.activa { background: var(--oro-claro); border-color: var(--oro-claro); color: var(--noche); }
+.pfoto.es-principal { outline-color: var(--oro); }
+.pfoto__chip--principal { background: var(--oro-claro); color: var(--noche); }
+
+.interruptor__pista { background: #d9cfba; }
+.interruptor input:checked + .interruptor__pista { background: var(--noche); }
+.interruptor input:checked + .interruptor__pista::after { background: var(--oro-claro); }
+.interruptor input:focus-visible + .interruptor__pista { outline-color: var(--noche); }
+.fondo-panel__vista { background-color: #eee6d6; color: #6e6a5e; }
+
+/* Entrada con clave */
+.login h1 { color: var(--verde-m); }
+.login__error { color: #8a2433; }
+.panel .btn--teal { background: var(--noche); border-radius: 999px; }
+.panel .campo { background: var(--papel-m); border-color: var(--borde-m); border-radius: 999px; }
+.zoom { background: rgba(8, 47, 52, .94); }

@@ -1,7 +1,6 @@
 /* =========================================================
    PROYECTOR · pantalla 07 (1920 × 1080)
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Kaushan+Script&display=swap');
 
 body.proyector { margin: 0; height: 100vh; overflow: hidden; background: var(--teal-osc); color: #fff; cursor: none; }
 .proy__fondo { position: fixed; inset: -40px; background-size: cover; background-position: center; filter: blur(40px) brightness(.55); opacity: 0; transition: opacity 1.2s; }
@@ -32,3 +31,21 @@ body.proyector { margin: 0; height: 100vh; overflow: hidden; background: var(--t
 @media (orientation: portrait) {
   .proy__qr { width: clamp(110px, 26vw, 200px); bottom: auto; top: 2vh; }
 }
+
+/* =========================================================
+   Estilo "Marfil + noche" en el proyector
+   ========================================================= */
+body.proyector { background: var(--noche-3); }
+.proy__velo { background: radial-gradient(120% 90% at 50% 10%, rgba(15, 82, 90, .45), rgba(8, 47, 52, .7)); }
+.proy__nombre { font: 400 clamp(44px, 4.4vw, 86px)/1.1 var(--f-vibes); color: var(--oro-claro); }
+.proy__pie { font: 400 clamp(30px, 3vw, 58px)/1.15 var(--f-vibes); }
+.proy__invitado, .proy__reac, .proy__contador { font-family: var(--f-texto); }
+.proy__contador { color: rgba(233, 207, 152, .75); letter-spacing: .08em; }
+.proy__qr { background: var(--papel-m); border-radius: 22px; box-shadow: 0 0 0 2px var(--oro), 0 0 0 9px rgba(201, 173, 116, .22), 0 18px 40px rgba(0, 0, 0, .35); }
+.proy__qr p { font: 400 clamp(20px, 1.8vw, 34px)/1.15 var(--f-vibes); color: var(--verde-m); }
+.proy__espera { background: var(--cielo-noche); }
+.proy__espera .proy__nombre { font-size: clamp(80px, 10vw, 190px); color: #fff; }
+.proy__espera .proy__nombre::after { content: ''; display: block; width: 180px; height: 1px; margin: 18px auto 0; background: linear-gradient(90deg, transparent, var(--oro), transparent); }
+.proy__espera p { color: var(--oro-claro); letter-spacing: .04em; }
+.proy__clave input { border-radius: 999px; background: var(--papel-m); }
+.proy__clave button { border-radius: 999px; background: var(--oro-claro); color: var(--noche); }

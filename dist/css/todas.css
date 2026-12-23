@@ -44,3 +44,57 @@ body.todas { background: var(--album-fondo); }
 .todas__vacio { padding: 40px 0; text-align: center; font: 400 14px var(--f-dm); color: var(--suave); }
 .todas__btn { height: 52px; margin: 4px 0 6px; border-radius: 10px; }
 .todas__btn img { width: 24px; height: 24px; }
+
+/* =========================================================
+   Estilo "Marfil + noche"
+   ========================================================= */
+body.todas { background: var(--marfil); }
+.todas .columna { padding-bottom: 110px; }     /* deja lugar a la barra de música */
+.todas__cab {
+  height: auto; margin: 0 -20px; padding: 88px 20px 150px; overflow: hidden; text-align: center; color: #fff;
+  background: var(--cielo-noche); border-radius: 0 0 36px 36px;
+}
+.todas__aro { position: absolute; left: 50%; top: 60px; width: 440px; height: 440px; margin-left: -220px; border-radius: 50%; border: 1px solid rgba(201, 173, 116, .22); pointer-events: none; }
+.todas__cab .idioma { right: 16px; }
+.todas__volver {
+  left: 16px; top: 16px; height: 40px; padding: 0 18px; z-index: 5;
+  background: transparent; border: 1px solid rgba(233, 207, 152, .45); border-radius: 999px;
+  font: 600 12px var(--f-texto); color: var(--oro-claro);
+}
+.todas__centro { position: relative; }
+.todas__eyebrow { margin: 0; font: 600 10px var(--f-texto); letter-spacing: 4px; color: var(--oro-claro); }
+.todas__nombre { margin: 16px 0 18px; font: 400 64px/1.15 var(--f-vibes); color: #fff; overflow-wrap: anywhere; }
+
+/* Foto principal: entra a la mitad entre la noche y el marfil */
+.principal { position: relative; z-index: 2; margin: -110px auto 0; }
+.principal__aro {
+  width: 200px; height: 200px; border: 6px solid var(--marfil);
+  box-shadow: 0 0 0 2px var(--oro), 0 0 0 9px rgba(201, 173, 116, .22), 0 16px 30px rgba(11, 59, 65, .3);
+}
+.columna:has(#principal.oculto) .todas__cab { padding-bottom: 48px; }
+
+.todas__info { margin: 26px 0 18px; text-align: center; }
+.todas__titulo { position: static; margin: 0; font: 400 36px/1.15 var(--f-vibes); color: var(--verde-m); }
+.todas__sub { position: static; max-width: 300px; margin: 8px auto 0; font: 600 10px/1.6 var(--f-texto); letter-spacing: 2px; text-transform: uppercase; color: var(--oro-osc); }
+
+.cuadricula__foto { border: 0; border-radius: 6px; box-shadow: none; }
+.todas__vacio { font-family: var(--f-texto); color: #6e6a5e; }
+.todas__cierre { margin-top: 36px; }
+.todas__frase { font: 400 36px/1.15 var(--f-vibes); color: var(--verde-m); }
+.todas__fecha { font: 600 10px var(--f-texto); letter-spacing: 3px; text-transform: uppercase; color: var(--oro-osc); }
+
+/* Música: barrita flotante abajo, al centro */
+.todas .musica {
+  position: fixed; left: 50%; right: auto; top: auto; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 20;
+  transform: translateX(-50%); gap: 4px; padding: 6px; border-radius: 999px;
+  background: var(--noche); box-shadow: 0 0 0 1px var(--oro), 0 10px 24px rgba(11, 59, 65, .35);
+}
+.todas .musica__btn { width: 48px; height: 48px; background: var(--oro-claro); color: var(--noche); box-shadow: none; }
+.todas .musica__btn--chico { width: 44px; height: 44px; background: transparent; color: var(--oro-claro); }
+.todas .musica__btn.sonando::after { border-color: var(--oro-claro); }
+
+@media (max-width: 374px) {
+  .todas__nombre { font-size: 54px; }
+  .principal__aro { width: 176px; height: 176px; }
+  .principal { margin-top: -98px; }
+}
