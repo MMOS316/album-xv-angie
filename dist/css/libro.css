@@ -4,6 +4,7 @@
    ========================================================= */
 .libro { padding-top: 18px; }
 .libro .tarjeta__titulo { font-size: 32px; line-height: 34px; }
+.invitados .libro .tarjeta__titulo { font-size: 36px; line-height: 1.1; }
 .libro__sub { max-width: 280px; }
 .libro__bloque { margin-top: 18px; }
 .libro__firma { margin: 18px 0 10px; font: 400 12px var(--f-dm); color: var(--suave); }

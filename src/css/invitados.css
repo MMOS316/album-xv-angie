@@ -1,34 +1,83 @@
 /* =========================================================
    INVITADOS · pantallas 01 (inicio), 02 (revisa), 02A/02B (subiendo), 02C (listo)
    ========================================================= */
-body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc) 0, var(--teal) 844px) no-repeat; }
+/* Estilo "Marfil + noche": cabecera turquesa noche, cuerpo marfil con oro */
+body.invitados {
+  --marfil: #f7f3ea; --papel-m: #fffdf8; --borde-m: #e6dbc2;
+  --oro: #c9ad74; --oro-claro: #e9cf98; --oro-osc: #8a6a35;
+  --noche: #0b3b41; --noche-2: #0f525a; --noche-3: #082f34;
+  --f-vibes: 'Great Vibes', cursive;
+  background: var(--marfil);
+}
 
 /* ---------- Cabecera de la fiesta ---------- */
-.fiesta { position: relative; height: 308px; margin: 0 -18px; text-align: center; color: var(--claro); overflow: hidden; }
-.fiesta__mandala { position: absolute; left: 50%; top: -190px; transform: translateX(-50%); pointer-events: none; }
-.fiesta__titulo { position: absolute; left: 0; right: 0; top: 88px; margin: 0; font: 600 11px var(--f-texto); letter-spacing: 3.2px; color: var(--claro-sub); }
-.fiesta__nombre { position: absolute; left: 0; right: 0; top: 107px; margin: 0; font: italic 400 80px/96px var(--f-serif); color: var(--claro); }
-.fiesta__fecha { position: absolute; left: 0; right: 0; top: 208px; margin: 0; font: 400 13px var(--f-texto); }
-.fiesta__linea { position: absolute; left: 50%; top: 235px; width: 80px; height: 1px; margin-left: -40px; background: var(--linea); }
-.fiesta__mensaje { position: absolute; left: 30px; right: 30px; top: 254px; margin: 0; font: 400 15px/1.5 var(--f-texto); }
-
-/* ---------- 01 · Tarjeta de inicio (translúcida, como en el diseño) ---------- */
-.inicio { margin-top: 0; background: #fff; box-shadow: 0 12px 30px rgba(3, 40, 46, .22); }
-.inicio__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
-.opcion {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-  height: 112px; border-radius: 10px; cursor: pointer; transition: transform .12s ease;
-  font: 700 13px var(--f-texto); border: 1.5px solid rgba(7, 135, 146, .45);
-  background: #fff; color: var(--tinta);
+.fiesta {
+  position: relative; margin: 0 -18px; padding: 86px 20px 104px; overflow: hidden;
+  text-align: center; color: #fff; border-radius: 0 0 36px 36px;
+  background: radial-gradient(120% 80% at 50% 0%, var(--noche-2) 0%, var(--noche) 60%, var(--noche-3) 100%);
 }
-.opcion--teal { background: var(--teal); color: #fff; border-color: var(--teal); }
-.opcion:active { transform: scale(.97); }
-.opcion__icono { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #e6f4f5; }
-.opcion--teal .opcion__icono { background: #fff; }
+.fiesta__aro { position: absolute; left: 50%; top: 40px; width: 420px; height: 420px; margin-left: -210px; border-radius: 50%; border: 1px solid rgba(201,173,116,.22); pointer-events: none; }
+.fiesta__aro--2 { top: 70px; width: 360px; height: 360px; margin-left: -180px; border-style: dashed; border-color: rgba(201,173,116,.16); }
+.fiesta__centro { position: relative; }
+.fiesta__titulo { margin: 0; font: 600 10px var(--f-texto); letter-spacing: 4px; color: var(--oro-claro); }
+.fiesta__nombre { margin: 10px 0 4px; font: 400 78px/1.05 var(--f-vibes); color: #fff; overflow-wrap: anywhere; }
+.fiesta__adorno { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.fiesta__adorno::before, .fiesta__adorno::after { content: ''; width: 44px; height: 1px; background: var(--oro); }
+.fiesta__adorno i { width: 6px; height: 6px; transform: rotate(45deg); background: var(--oro); }
+.fiesta__fecha { margin: 14px 0 0; font: 600 11px var(--f-texto); letter-spacing: 3px; text-transform: uppercase; color: var(--oro-claro); }
 
-.album-card { text-align: center; }
-.album-card .tarjeta__titulo { margin-bottom: 14px; }
-.album-card__nota { margin: 8px 0 0; font: 400 11px/16px var(--f-texto); color: var(--tinta); }
+/* Casita e idioma sobre la noche */
+.invitados .inicio-btn { border-radius: 50%; width: 44px; height: 44px; background: transparent; color: var(--oro-claro); border: 1px solid rgba(233,207,152,.45); box-shadow: none; }
+.invitados .idioma { width: auto; height: auto; gap: 6px; padding: 0; background: transparent; border: 0; top: 16px; }
+.invitados .idioma__op { flex: none; height: 40px; padding: 0 16px; border-radius: 999px; background: transparent; color: #fff; border: 1px solid rgba(233,207,152,.45); }
+.invitados .idioma__op.activo { background: var(--oro-claro); color: var(--noche); border-color: var(--oro-claro); font-weight: 700; }
+
+/* ---------- Tarjetas, campos y botones en marfil ---------- */
+.invitados .tarjeta { background: var(--papel-m); border: 1px solid var(--borde-m); border-radius: 18px; box-shadow: none; }
+.invitados .tarjeta__titulo { font: 400 36px/1.1 var(--f-vibes); color: #0b5a62; }
+.invitados .etiqueta { font-size: 10px; letter-spacing: 1.6px; color: var(--oro-osc); }
+.invitados .campo { background: #f9f5ec; border-color: var(--borde-m); border-radius: 12px; }
+.invitados .campo:focus { outline-color: var(--oro); }
+.invitados .btn { border-radius: 999px; }
+.invitados .btn--teal { background: var(--noche); }
+.invitados .btn--claro { background: var(--papel-m); border-color: var(--oro); color: var(--noche); }
+.invitados .aviso-error { border: 1px solid var(--borde-m); }
+
+/* ---------- 01 · Inicio ---------- */
+.inicio__camara { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; margin-top: -62px; }
+.camara-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  width: 124px; height: 124px; border-radius: 50%; cursor: pointer;
+  border: 6px solid var(--marfil); background: #0e7c85; color: #fff;
+  box-shadow: 0 0 0 2px var(--oro), 0 14px 30px rgba(11,59,65,.35);
+  font: 600 14px var(--f-texto); transition: transform .12s ease;
+}
+.camara-btn:active { transform: scale(.96); }
+.galeria-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; padding: 0 8px;
+  border: 0; background: none; cursor: pointer; color: #0b6b74;
+  font: 600 13px var(--f-texto); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--oro);
+}
+.inicio__nombre { margin-top: 14px; }
+.inicio__nombre .campo { height: 44px; padding: 0 2px; background: transparent; border: 0; border-bottom: 1.5px solid var(--oro); border-radius: 0; }
+.inicio__nombre .campo:focus { outline: none; border-bottom-color: var(--noche); }
+
+/* ---------- Fotos de la noche (tarjeta noche) ---------- */
+.invitados .album-card { display: flex; align-items: center; gap: 16px; background: var(--noche); border: 0; color: #fff; text-align: left; }
+.album-card__pila { position: relative; flex: none; width: 96px; height: 86px; }
+.album-card__pila i { position: absolute; width: 54px; height: 66px; background: #fff; }
+.album-card__pila i::after { content: ''; position: absolute; inset: 4px 4px 13px; background: var(--c); }
+.album-card__pila i:nth-child(1) { left: 2px; top: 8px; transform: rotate(-9deg); --c: #bcd9d6; }
+.album-card__pila i:nth-child(2) { left: 38px; top: 4px; transform: rotate(7deg); --c: #e3cfa5; }
+.album-card__pila i:nth-child(3) { left: 20px; top: 16px; transform: rotate(-1deg); --c: #7fb0b2; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.album-card__texto { flex: 1; min-width: 0; }
+.invitados .album-card .tarjeta__titulo { margin: 0; font-size: 34px; line-height: 1.05; color: #fff; }
+.album-card__nota { margin: 4px 0 12px; font: 400 12px/1.45 var(--f-texto); color: rgba(255,255,255,.75); }
+.album-card__btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border-radius: 999px;
+  background: var(--oro-claro); color: var(--noche); text-decoration: none; font: 700 13px var(--f-texto);
+}
+.album-card__btn:active { transform: scale(.97); }
 
 /* ---------- 02 · Revisa tus fotos ---------- */
 .revisa__sub { margin: 6px 0 14px; font: 400 12px var(--f-dm); color: var(--suave); }
@@ -76,4 +125,15 @@ body.invitados { background: var(--teal) linear-gradient(180deg, var(--teal-osc)
 
 @media (max-width: 374px) {
   .fiesta { margin: 0 -12px; }
+  .fiesta__nombre { font-size: 66px; }
+  .invitados .idioma { right: 10px; }
+  .invitados .idioma__op { height: 36px; padding: 0 12px; }
+  .invitados .album-card { gap: 10px; padding: 16px; }
+  .album-card__pila { transform: scale(.85); margin: 0 -8px; }
 }
+
+/* Mientras sube (sin el botón de cámara) la cabecera se acorta */
+.columna:has(#pasoInicio.oculto) .fiesta { padding-bottom: 40px; }
+.invitados .listo__titulo { font: 400 46px/1.1 var(--f-vibes); color: #0b5a62; }
+.invitados .foto-fila { background: #f9f5ec; border-color: var(--borde-m); border-radius: 12px; }
+.invitados .foto-fila__campo { border-color: var(--borde-m); }

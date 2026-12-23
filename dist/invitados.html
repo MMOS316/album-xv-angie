@@ -16,12 +16,8 @@
 <body class="invitados">
   <main class="columna">
     <header class="fiesta">
-      <svg class="fiesta__mandala" width="300" height="300" viewBox="0 0 300 300" aria-hidden="true">
-        <circle cx="150" cy="150" r="149" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
-        <circle cx="150" cy="150" r="119.5" stroke="#fff" stroke-opacity=".30" stroke-width="1" fill="none"/>
-        <circle cx="150" cy="150" r="89" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
-        <circle cx="150" cy="150" r="59.5" stroke="#fff" stroke-opacity=".20" stroke-width="1" fill="none"/>
-      </svg>
+      <span class="fiesta__aro" aria-hidden="true"></span>
+      <span class="fiesta__aro fiesta__aro--2" aria-hidden="true"></span>
       <!-- Regresa a la pantalla principal (la portada del libro) -->
       <a class="inicio-btn" href="index.html" data-link="index.html" data-i18n-aria="menuPrincipal" aria-label="Menú principal">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -30,22 +26,32 @@
         <button type="button" class="idioma__op" data-lang="es">Español</button>
         <button type="button" class="idioma__op" data-lang="en">English</button>
       </div>
-      <p class="fiesta__titulo" data-i18n="tituloXV">MIS XV AÑOS</p>
-      <h1 class="fiesta__nombre" data-ev="nombre">&nbsp;</h1>
-      <p class="fiesta__fecha" data-ev="fecha">&nbsp;</p>
-      <span class="fiesta__linea"></span>
-      <p class="fiesta__mensaje" data-ev="mensaje" data-i18n="mensaje">Comparte las fotos y videos que tomes esta noche</p>
+      <div class="fiesta__centro">
+        <p class="fiesta__titulo" data-i18n="tituloXV">MIS XV AÑOS</p>
+        <h1 class="fiesta__nombre" data-ev="nombre">&nbsp;</h1>
+        <span class="fiesta__adorno" aria-hidden="true"><i></i></span>
+        <p class="fiesta__fecha" data-ev="fecha">&nbsp;</p>
+      </div>
+      <p class="sr" data-ev="mensaje" data-i18n="mensaje">Comparte las fotos y videos que tomes esta noche</p>
     </header>
 
     <div class="aviso-error oculto" id="aviso"></div>
 
-    <!-- 01 · Inicio -->
-    <section class="tarjeta inicio" id="pasoInicio">
-      <label class="etiqueta" for="invitado" data-i18n="tuNombre">Tu nombre (opcional)</label>
-      <input class="campo" type="text" id="invitado" maxlength="40" autocomplete="name" data-i18n-ph="tuNombrePh" placeholder="Ej. Tía Lupe">
-      <div class="inicio__opciones">
-        <button type="button" class="opcion opcion--teal" id="bCamara"><span class="opcion__icono"><img src="img/camara.svg" width="30" height="23" alt=""></span><span data-i18n="tomarFoto">Tomar foto</span></button>
-        <button type="button" class="opcion" id="bGaleria"><span class="opcion__icono"><img src="img/galeria.svg" width="26" height="26" alt=""></span><span data-i18n="subirGaleria">Subir de mi galería</span></button>
+    <!-- 01 · Inicio: botón redondo de cámara, galería y nombre -->
+    <section class="inicio" id="pasoInicio">
+      <div class="inicio__camara">
+        <button type="button" class="camara-btn" id="bCamara">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span data-i18n="tomarFoto">Tomar foto</span>
+        </button>
+        <button type="button" class="galeria-link" id="bGaleria">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.6"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span data-i18n="oGaleria">o súbelas de tu galería</span>
+        </button>
+      </div>
+      <div class="tarjeta inicio__nombre">
+        <label class="etiqueta" for="invitado" data-i18n="tuNombre">Tu nombre (opcional)</label>
+        <input class="campo" type="text" id="invitado" maxlength="40" autocomplete="name" data-i18n-ph="tuNombrePh" placeholder="Ej. Tía Lupe">
       </div>
       <input type="file" id="fCamara" accept="image/*" capture="environment" hidden>
       <input type="file" id="fGaleria" accept="image/*,video/*" multiple hidden>
@@ -112,9 +118,14 @@
 
     <!-- Álbum -->
     <section class="tarjeta album-card" id="tarjetaAlbum">
-      <h2 class="tarjeta__titulo" data-i18n="elAlbum">Fotos de la noche</h2>
-      <a class="btn btn--teal" href="album.html" data-link="album.html" data-i18n="verMomentos">Ver momentos</a>
-      <p class="album-card__nota" id="notaAlbum" data-i18n="notaEnVivo">Las fotos se ven en vivo. Reacciona a tus favoritas.</p>
+      <div class="album-card__pila" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="album-card__texto">
+        <h2 class="tarjeta__titulo" data-i18n="elAlbum">Fotos de la noche</h2>
+        <p class="album-card__nota" id="notaAlbum" data-i18n="notaEnVivo">Las fotos se ven en vivo. Reacciona a tus favoritas.</p>
+        <a class="album-card__btn" href="album.html" data-link="album.html"><span data-i18n="verMomentos">Ver momentos</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </section>
 
     <!-- 03 · Libro de visitas: firma con el nombre de arriba (se pide una sola vez) -->
