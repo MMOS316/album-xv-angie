@@ -166,3 +166,12 @@ body.invitados {
 .camara-menu__op:active { transform: scale(.97); }
 .inicio__nota { max-width: 300px; margin: 4px auto 0; text-align: center; font: 400 11px/1.5 var(--f-texto); color: #6e6a5e; }
 @media (prefers-reduced-motion: reduce) { .camara-menu { animation: none; } }
+/* "o súbelas de tu galería" con el estilo de píldora noche */
+.galeria-btn {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 16px; padding: 0 22px;
+  border: 0; border-radius: 999px; cursor: pointer; background: var(--noche); color: #fff;
+  box-shadow: 0 0 0 1px var(--oro), 0 10px 22px rgba(11, 59, 65, .18); font: 600 14px var(--f-texto);
+}
+.galeria-btn svg { color: var(--oro-claro); flex: none; }
+.galeria-btn:active { transform: scale(.97); }
+.inicio__nota { margin-top: 10px; }

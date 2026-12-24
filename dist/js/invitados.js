@@ -141,22 +141,16 @@
   }
 
   // ---------- Botones ----------
-  // Botón redondo: abre el menú para elegir foto o video
-  const menu = $('#camaraMenu');
-  const abrirMenu = (si) => { menu.classList.toggle('oculto', !si); $('#bCamara').setAttribute('aria-expanded', si); };
-  $('#bCamara').onclick = () => abrirMenu(menu.classList.contains('oculto'));
-  $('#bOpFoto').onclick = () => { abrirMenu(false); $('#fCamara').click(); };
-  $('#bOpVideo').onclick = () => { abrirMenu(false); $('#fVideo').click(); };
-  document.addEventListener('click', (e) => { if (!e.target.closest('.inicio__camara')) abrirMenu(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
+  // Botón redondo: abre la cámara del celular (ahí mismo eligen foto o video)
+  $('#bCamara').onclick = () => $('#fCamara').click();
   $('#bGaleria').onclick = () => $('#fGaleria').click();
   $('#bAgregar').onclick = () => $('#fGaleria').click();
-  for (const [id, desde] of [['#fCamara', 'camara'], ['#fVideo', 'camara'], ['#fGaleria', 'galeria']]) {
+  for (const [id, desde] of [['#fCamara', 'camara'], ['#fGaleria', 'galeria']]) {
     $(id).addEventListener('change', (e) => { agregar([...e.target.files], desde); e.target.value = ''; });
   }
   $('#bSubir').onclick = () => { SONIDO.preparar(); if (seleccion.length) subir(seleccion.slice()); };
   $('#bReintentar').onclick = () => { SONIDO.preparar(); if (seleccion.length) subir(seleccion.slice()); };
-  $('#bOtra').onclick = () => { seleccion = []; mostrar('pasoInicio'); scrollTo({ top: 0, behavior: 'smooth' }); abrirMenu(true); };
+  $('#bOtra').onclick = () => { seleccion = []; mostrar('pasoInicio'); $('#fCamara').click(); };
 
   // El nombre se escribe una vez y el celular lo recuerda (también firma los mensajes)
   $('#invitado').value = PLUS.cargar('invitado') || '';

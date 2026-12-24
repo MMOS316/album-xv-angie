@@ -94,3 +94,6 @@
   .invitados .subida__porcentaje { left: 152px; font-size: 44px; }
   .invitados .subida__completado { left: 156px; }
 }
+/* Sin los dos botones de arriba: todo sube y la tarjeta es más corta */
+.invitados .subida { height: 404px; }
+.invitados .subida > * { margin-top: -96px; }
