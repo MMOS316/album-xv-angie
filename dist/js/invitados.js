@@ -141,11 +141,12 @@
   }
 
   // ---------- Botones ----------
-  // Botón redondo: abre la cámara del celular (ahí mismo eligen foto o video)
+  // Botón redondo: cámara para foto · píldora: cámara para video (Android no deja las dos en un mismo botón)
   $('#bCamara').onclick = () => $('#fCamara').click();
+  $('#bVideo').onclick = () => $('#fVideo').click();
   $('#bGaleria').onclick = () => $('#fGaleria').click();
   $('#bAgregar').onclick = () => $('#fGaleria').click();
-  for (const [id, desde] of [['#fCamara', 'camara'], ['#fGaleria', 'galeria']]) {
+  for (const [id, desde] of [['#fCamara', 'camara'], ['#fVideo', 'camara'], ['#fGaleria', 'galeria']]) {
     $(id).addEventListener('change', (e) => { agregar([...e.target.files], desde); e.target.value = ''; });
   }
   $('#bSubir').onclick = () => { SONIDO.preparar(); if (seleccion.length) subir(seleccion.slice()); };

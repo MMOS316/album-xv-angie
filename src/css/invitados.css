@@ -175,3 +175,6 @@ body.invitados {
 .galeria-btn svg { color: var(--oro-claro); flex: none; }
 .galeria-btn:active { transform: scale(.97); }
 .inicio__nota { margin-top: 10px; }
+.inicio__pildoras { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.inicio__pildoras .galeria-btn { margin-top: 0; padding: 0 18px; }
+@media (max-width: 374px) { .inicio__pildoras .galeria-btn { padding: 0 14px; font-size: 13px; } }

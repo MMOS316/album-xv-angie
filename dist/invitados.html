@@ -42,19 +42,26 @@
       <div class="inicio__camara">
         <button type="button" class="camara-btn" id="bCamara">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span data-i18n="tomaFotoVideo">Toma foto o video</span>
+          <span data-i18n="tomarFoto">Tomar foto</span>
+        </button>
+        <div class="inicio__pildoras">
+        <button type="button" class="galeria-btn" id="bVideo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="m16 10 5-3v10l-5-3z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <span data-i18n="grabarVideo">Grabar video</span>
         </button>
         <button type="button" class="galeria-btn" id="bGaleria">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" stroke="currentColor" stroke-width="1.6"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
           <span data-i18n="oGaleria">Subir de mi galería</span>
         </button>
+        </div>
         <p class="inicio__nota" data-i18n="notaSubida">Hasta 4 fotos o videos a la vez · luego puedes subir más · videos cortos, máx. 30 segundos</p>
       </div>
       <div class="tarjeta inicio__nombre">
         <label class="etiqueta" for="invitado" data-i18n="tuNombre">Tu nombre (opcional)</label>
         <input class="campo" type="text" id="invitado" maxlength="40" autocomplete="name" data-i18n-ph="tuNombrePh" placeholder="Ej. Tía Lupe">
       </div>
-      <input type="file" id="fCamara" accept="image/*,video/*" capture="environment" hidden>
+      <input type="file" id="fCamara" accept="image/*" capture="environment" hidden>
+      <input type="file" id="fVideo" accept="video/*" capture="environment" hidden>
       <input type="file" id="fGaleria" accept="image/*,video/*" multiple hidden>
     </section>
 
