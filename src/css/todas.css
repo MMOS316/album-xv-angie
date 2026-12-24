@@ -99,6 +99,5 @@ body.todas { background: var(--marfil); }
   .principal { margin-top: -98px; }
 }
 .todas__titulo, .todas__frase, .todas__nombre { padding-bottom: 4px; }
-.cuadricula__play { color: var(--noche); font-size: 14px; text-shadow: none; }
-.cuadricula__play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 0 2px #fff; z-index: -1; }
-.cuadricula__play { isolation: isolate; }
+.cuadricula__play { font-size: 0; text-shadow: none; }
+.cuadricula__play::before { content: ''; width: 38px; height: 38px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23e9cf98' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M19 15.5 34 24 19 32.5z' fill='%230b3b41'/%3E%3C/svg%3E") center / contain no-repeat; box-shadow: 0 4px 10px rgba(0,0,0,.3); }

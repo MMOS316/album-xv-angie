@@ -42,16 +42,16 @@
   function pararVideo() {
     const f = $('#visorVideo');
     if (f.getAttribute('src')) f.removeAttribute('src');
-    f.classList.add('oculto');
+    $('#reproductor').classList.add('oculto');
   }
   $('#visorPlay').onclick = (e) => {
     e.stopPropagation();
     const it = lista[i]; if (!it || !it.video) return;
     const f = $('#visorVideo');
     f.src = 'https://drive.google.com/file/d/' + encodeURIComponent(it.id) + '/preview';
-    f.classList.remove('oculto');
-    $('#visorPlay').classList.add('oculto');
+    $('#reproductor').classList.remove('oculto');
   };
+  $('#reproductorCerrar').onclick = (e) => { e.stopPropagation(); pararVideo(); $('#visorPlay').focus({ preventScroll: true }); };
 
   function pintarReacciones() {
     const it = lista[i], c = $('#visorReac');
@@ -97,7 +97,7 @@
   $('#visorCerrar').onclick = V.cerrar;
   document.addEventListener('keydown', (e) => {
     if (!abierto) return;
-    if (e.key === 'Escape') V.cerrar();
+    if (e.key === 'Escape') { if (!$('#reproductor').classList.contains('oculto')) pararVideo(); else V.cerrar(); return; }
     if (e.key === 'ArrowRight') pasar(1);
     if (e.key === 'ArrowLeft') pasar(-1);
   });

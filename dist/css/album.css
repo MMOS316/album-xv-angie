@@ -196,8 +196,6 @@ body.album { background: var(--marfil); }
 /* Letra Great Vibes: más alto de renglón para que no se recorten las colitas */
 .polaroid__pie { top: 67.5%; padding: 2px 6px 6px; line-height: 1.45; }
 .frases { margin-top: 18px; }
-/* Polaroid de video: ▶ dorado */
-.polaroid__play { text-shadow: none; }
-.polaroid__play::before { content: ''; position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.3); }
-.polaroid__play { color: var(--noche); font-size: 18px; }
-.polaroid__play { z-index: 0; }
+/* Polaroid de video: círculo dorado con triángulo de "play" */
+.polaroid__play { font-size: 0; text-shadow: none; }
+.polaroid__play::before { content: ''; width: 46px; height: 46px; border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23e9cf98' stroke='%23fff' stroke-width='2.5'/%3E%3Cpath d='M19 15.5 34 24 19 32.5z' fill='%230b3b41'/%3E%3C/svg%3E") center / contain no-repeat; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
