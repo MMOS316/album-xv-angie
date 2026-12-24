@@ -148,3 +148,21 @@ body.invitados {
 .invitados .listo__fotos:empty { display: none; }
 .invitados .listo__texto { margin-bottom: 22px; }
 .invitados .listo__titulo { margin-top: 18px; }
+
+/* ---------- Menú: foto o video ---------- */
+.camara-btn span { max-width: 96px; text-align: center; line-height: 1.25; font-size: 13px; }
+.camara-menu {
+  display: flex; gap: 8px; margin-top: 12px; padding: 6px; border-radius: 999px;
+  background: var(--papel-m); border: 1px solid var(--borde-m); box-shadow: 0 10px 24px rgba(11, 59, 65, .15);
+  animation: menuEntra .18s ease-out;
+}
+@keyframes menuEntra { from { opacity: 0; transform: translateY(-6px); } }
+.camara-menu__op {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 999px;
+  background: var(--noche); color: #fff; cursor: pointer; font: 600 14px var(--f-texto); text-align: left;
+}
+.camara-menu__op svg { color: var(--oro-claro); flex: none; }
+.camara-menu__op small { display: block; font: 500 10px var(--f-texto); color: var(--oro-claro); }
+.camara-menu__op:active { transform: scale(.97); }
+.inicio__nota { max-width: 300px; margin: 4px auto 0; text-align: center; font: 400 11px/1.5 var(--f-texto); color: #6e6a5e; }
+@media (prefers-reduced-motion: reduce) { .camara-menu { animation: none; } }

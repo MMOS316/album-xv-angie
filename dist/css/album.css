@@ -196,3 +196,8 @@ body.album { background: var(--marfil); }
 /* Letra Great Vibes: más alto de renglón para que no se recorten las colitas */
 .polaroid__pie { top: 67.5%; padding: 2px 6px 6px; line-height: 1.45; }
 .frases { margin-top: 18px; }
+/* Polaroid de video: ▶ dorado */
+.polaroid__play { text-shadow: none; }
+.polaroid__play::before { content: ''; position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.3); }
+.polaroid__play { color: var(--noche); font-size: 18px; }
+.polaroid__play { z-index: 0; }

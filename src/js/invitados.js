@@ -103,7 +103,7 @@
     const res = await SUBIDA.ejecutar(items, {
       invitado: nombreInvitado(),
       calidadOriginal: EV && EV.calidadOriginal,
-      maxVideoMB: (EV && EV.maxVideoMB) || 25,
+      maxVideoMB: (EV && EV.maxVideoMB) || 30,
       alAvanzar: pintarSubida,
     });
     await PLUS.esperar(900);
@@ -141,15 +141,22 @@
   }
 
   // ---------- Botones ----------
-  $('#bCamara').onclick = () => $('#fCamara').click();
+  // Botón redondo: abre el menú para elegir foto o video
+  const menu = $('#camaraMenu');
+  const abrirMenu = (si) => { menu.classList.toggle('oculto', !si); $('#bCamara').setAttribute('aria-expanded', si); };
+  $('#bCamara').onclick = () => abrirMenu(menu.classList.contains('oculto'));
+  $('#bOpFoto').onclick = () => { abrirMenu(false); $('#fCamara').click(); };
+  $('#bOpVideo').onclick = () => { abrirMenu(false); $('#fVideo').click(); };
+  document.addEventListener('click', (e) => { if (!e.target.closest('.inicio__camara')) abrirMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirMenu(false); });
   $('#bGaleria').onclick = () => $('#fGaleria').click();
   $('#bAgregar').onclick = () => $('#fGaleria').click();
-  for (const [id, desde] of [['#fCamara', 'camara'], ['#fGaleria', 'galeria']]) {
+  for (const [id, desde] of [['#fCamara', 'camara'], ['#fVideo', 'camara'], ['#fGaleria', 'galeria']]) {
     $(id).addEventListener('change', (e) => { agregar([...e.target.files], desde); e.target.value = ''; });
   }
   $('#bSubir').onclick = () => { SONIDO.preparar(); if (seleccion.length) subir(seleccion.slice()); };
   $('#bReintentar').onclick = () => { SONIDO.preparar(); if (seleccion.length) subir(seleccion.slice()); };
-  $('#bOtra').onclick = () => { seleccion = []; mostrar('pasoInicio'); $('#fCamara').click(); };
+  $('#bOtra').onclick = () => { seleccion = []; mostrar('pasoInicio'); scrollTo({ top: 0, behavior: 'smooth' }); abrirMenu(true); };
 
   // El nombre se escribe una vez y el celular lo recuerda (también firma los mensajes)
   $('#invitado').value = PLUS.cargar('invitado') || '';

@@ -99,3 +99,6 @@ body.todas { background: var(--marfil); }
   .principal { margin-top: -98px; }
 }
 .todas__titulo, .todas__frase, .todas__nombre { padding-bottom: 4px; }
+.cuadricula__play { color: var(--noche); font-size: 14px; text-shadow: none; }
+.cuadricula__play::before { content: ''; position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; background: var(--oro-claro); box-shadow: 0 0 0 2px #fff; z-index: -1; }
+.cuadricula__play { isolation: isolate; }

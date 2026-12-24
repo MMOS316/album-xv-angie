@@ -10,7 +10,7 @@
     nombre: 'Angie', titulo: 'Mis XV Años', fecha: '2 de enero de 2027', fechaEvento: '2027-01-02',
     mensaje: 'Comparte las fotos y videos que tomes esta noche', mensajeEn: 'Share the photos and videos you take tonight',
     dedicatoria: { texto: 'Gracias por acompañarme en una de las noches más bonitas de mi vida', textoEn: 'Thank you for joining me on one of the most beautiful nights of my life', autor: 'Angie' },
-    colores: { principal: '#078792', fondo: '#063f48' }, calidadOriginal: false, maxVideoMB: 25,
+    colores: { principal: '#078792', fondo: '#063f48' }, calidadOriginal: false, maxVideoMB: 30,
     musica: { youtubePlaylist: 'PLC5NpGQvIRHQ' },
     revelado: true, enVivo: true, revelarDesde: ahora + 13 * 3600000, reacciones: ['❤️', '😂', '🔥'],
   };

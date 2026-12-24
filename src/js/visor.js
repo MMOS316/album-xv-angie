@@ -16,6 +16,7 @@
   };
   V.cerrar = () => {
     abierto = false;
+    pararVideo();
     $('#visor').classList.add('oculto');
     document.body.style.overflow = '';
   };
@@ -27,6 +28,7 @@
     PLUS.foto($('#visorImg'), it.id, 1200);
     $('#visorFondo').style.backgroundImage = 'url("' + PLUS.urlFoto(it.id, 600) + '")';
     $('#visorPlay').classList.toggle('oculto', !it.video);
+    pararVideo();
     $('#visorContador').textContent = (i + 1) + ' / ' + lista.length;
     const titulo = $('#visorTitulo');
     titulo.textContent = it.pie || I18N.t('visorTitulo');
@@ -35,6 +37,21 @@
     $('#visorPor').textContent = '';   // la hora solo se ve en el panel
     pintarReacciones();
   }
+
+  // Videos: al tocar ▶ se carga el reproductor de Google Drive dentro de la polaroid
+  function pararVideo() {
+    const f = $('#visorVideo');
+    if (f.getAttribute('src')) f.removeAttribute('src');
+    f.classList.add('oculto');
+  }
+  $('#visorPlay').onclick = (e) => {
+    e.stopPropagation();
+    const it = lista[i]; if (!it || !it.video) return;
+    const f = $('#visorVideo');
+    f.src = 'https://drive.google.com/file/d/' + encodeURIComponent(it.id) + '/preview';
+    f.classList.remove('oculto');
+    $('#visorPlay').classList.add('oculto');
+  };
 
   function pintarReacciones() {
     const it = lista[i], c = $('#visorReac');

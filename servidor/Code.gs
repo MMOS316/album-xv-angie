@@ -48,7 +48,7 @@ const EVENTO = {
 
   aprobarAntes: false,     // true = ninguna foto sale en el álbum ni en el proyector hasta que la apruebes
   calidadOriginal: false,  // false = las fotos se optimizan (~2048 px, se ven perfectas y ocupan 5 veces menos)
-  maxVideoMB: 25,
+  maxVideoMB: 30,
 
   musica: {               // usa SOLO una de las tres
     spotify: '',           // link de una playlist, álbum o canción de Spotify (open.spotify.com/playlist/...)
