@@ -176,6 +176,7 @@ function eventoPublico_() {
     mostrarTodas: ajuste_('mostrarTodas', EVENTO.mostrarTodas),
     fotoPrincipal: ajuste_('fotoPrincipal', ''),
     fondoMomentos: ajuste_('fondoMomentos', ''),
+    opacidadFondo: ajuste_('opacidadFondo', 85),
   };
 }
 
@@ -275,7 +276,7 @@ function subirFondo_(d) {
 }
 
 // ------------------------------ Ajustes del panel ------------------------------
-const AJUSTES_PERMITIDOS = ['mostrarTodas', 'fotoPrincipal', 'fondoMomentos'];
+const AJUSTES_PERMITIDOS = ['mostrarTodas', 'fotoPrincipal', 'fondoMomentos', 'opacidadFondo'];
 function ajustes_() {
   try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('AJUSTES') || '{}'); } catch (err) { return {}; }
 }
@@ -286,7 +287,8 @@ function ajuste_(nombre, porDefecto) {
 function guardarAjuste_(nombre, valor) {
   if (AJUSTES_PERMITIDOS.indexOf(nombre) < 0) throw new Error('Ajuste inválido');
   const a = ajustes_();
-  a[nombre] = (nombre === 'fotoPrincipal' || nombre === 'fondoMomentos') ? String(valor || '').replace(/[^\w-]/g, '').slice(0, 80) : !!valor;
+  if (nombre === 'opacidadFondo') a[nombre] = Math.max(10, Math.min(100, Math.round(Number(valor) || 85)));   // qué tanto se ve la foto de fondo (%)
+  else a[nombre] = (nombre === 'fotoPrincipal' || nombre === 'fondoMomentos') ? String(valor || '').replace(/[^\w-]/g, '').slice(0, 80) : !!valor;
   PropertiesService.getScriptProperties().setProperty('AJUSTES', JSON.stringify(a));
   return { nombre: nombre, valor: a[nombre] };
 }

@@ -13,7 +13,9 @@
     <!-- 05B · Todas las fotos -->
     <header class="todas__cab sobre-noche">
       <span class="todas__aro" aria-hidden="true"></span>
-      <a class="todas__volver" href="album.html" data-link="album.html" data-i18n="volver">Volver</a>
+      <a class="atras-btn" href="album.html" data-link="album.html" data-i18n-aria="volver" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
       @include('idioma')
       <div class="todas__centro">
         <p class="todas__eyebrow" data-i18n="elAlbumDe">EL ÁLBUM DE</p>

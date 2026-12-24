@@ -19,6 +19,7 @@
     $('#swTodas').checked = !!ev.mostrarTodas;
     principal = ev.fotoPrincipal || '';
     pintarFondo(ev.fondoMomentos || '');
+    pintarNivel(ev.opacidadFondo == null ? 85 : ev.opacidadFondo);
     $('#aCarpeta').href = datos.carpetaUrl;
     $('#aHoja').href = datos.hojaUrl;
     pintar();
@@ -136,6 +137,20 @@
     };
     return b;
   }
+
+  // ---------- Qué tanto se ve la foto de fondo (10 a 100 %) ----------
+  function pintarNivel(n) {
+    $('#fondoNivel').value = n; $('#fondoNivelTxt').textContent = n + '%';
+    $('#fondoVista').style.setProperty('--nivel', n / 100);
+  }
+  $('#fondoNivel').oninput = (e) => pintarNivel(e.target.value);
+  $('#fondoNivel').onchange = async (e) => {
+    const valor = Number(e.target.value);
+    try {
+      await PLUS.reintentar(() => PLUS.post({ accion: 'ajuste', clave, nombre: 'opacidadFondo', valor }));
+      PLUS.toast('Listo: la foto de fondo se ve al ' + valor + '%');
+    } catch (err) { PLUS.toast('No se pudo guardar. Intenta otra vez.'); }
+  };
 
   // ---------- Foto de fondo del tablero de momentos ----------
   function pintarFondo(id) {

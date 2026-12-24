@@ -98,3 +98,4 @@ body.todas { background: var(--marfil); }
   .principal__aro { width: 176px; height: 176px; }
   .principal { margin-top: -98px; }
 }
+.todas__titulo, .todas__frase, .todas__nombre { padding-bottom: 4px; }

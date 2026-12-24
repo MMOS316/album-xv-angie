@@ -10,9 +10,6 @@
 <body class="album">
   <main class="columna">
     @include('cabecera-album')
-    <div class="album__barra">
-      <a class="todas__volver album__volver" href="invitados.html" data-link="invitados.html" data-i18n="volver">Volver</a>
-    </div>
     @include('frases')
 
     <!-- 05 · Álbum revelado (solo lectura) -->
@@ -26,17 +23,15 @@
         <p class="herramientas__pista" data-i18n="pista">Arrastra las fotos con el dedo · tócalas para verlas</p>
         <div class="herramientas__btns">
           <button type="button" class="chip" id="bQueridas" data-i18n="masQueridas">Más queridas</button>
-          <button type="button" class="chip" id="bRevolver" data-i18n="revolver">Revolver</button>
-          <button type="button" class="chip" id="bHora" data-i18n="porHora">⇅ Por hora</button>
+          <button type="button" class="chip chip--vermas" id="bVerMas">
+            <img src="img/corazon.svg" width="18" height="18" alt="">
+            <span data-i18n="verMas">Ver más</span>
+          </button>
         </div>
       </div>
       <div class="tablero" id="tablero">
         <img class="tablero__fondo oculto" id="tableroFondo" alt="" aria-hidden="true">
       </div>
-      <button type="button" class="ver-mas" id="bVerMas">
-        <img src="img/corazon.svg" width="24" height="24" alt="">
-        <span data-i18n="verMas">Ver más</span>
-      </button>
       <p class="album__total" id="total"></p>
     </div>
 

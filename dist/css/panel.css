@@ -121,3 +121,6 @@ body.panel { background: var(--marfil); color: #1f3b3f; }
 .panel .btn--teal { background: var(--noche); border-radius: 999px; }
 .panel .campo { background: var(--papel-m); border-color: var(--borde-m); border-radius: 999px; }
 .zoom { background: rgba(8, 47, 52, .94); }
+.fondo-panel__nivel { margin-top: 10px; font: 500 13px var(--f-texto); color: #1f3b3f; }
+#fondoNivel { width: 100%; max-width: 320px; accent-color: var(--noche); height: 28px; }
+.fondo-panel__vista.con-foto { filter: blur(1.5px); opacity: var(--nivel, .85); }

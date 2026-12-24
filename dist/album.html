@@ -16,9 +16,8 @@
 <body class="album">
   <main class="columna">
     <header class="cab-album sobre-noche">
-      <!-- Regresa a la pantalla principal (la portada del libro) -->
-      <a class="inicio-btn" href="index.html" data-link="index.html" data-i18n-aria="menuPrincipal" aria-label="Menú principal">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      <a class="atras-btn" href="invitados.html" data-link="invitados.html" data-i18n-aria="volver" aria-label="Volver">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <div class="idioma" role="group" aria-label="Idioma / Language">
         <button type="button" class="idioma__op" data-lang="es">Español</button>
@@ -30,9 +29,6 @@
         <span class="adorno" aria-hidden="true"><i></i></span>
       </div>
     </header>
-    <div class="album__barra">
-      <a class="todas__volver album__volver" href="invitados.html" data-link="invitados.html" data-i18n="volver">Volver</a>
-    </div>
     <section class="frases oculto" id="frases" aria-live="polite">
       <span class="frases__comilla" aria-hidden="true">“</span>
       <p class="frases__texto" id="fraseTexto"></p>
@@ -55,17 +51,15 @@
         <p class="herramientas__pista" data-i18n="pista">Arrastra las fotos con el dedo · tócalas para verlas</p>
         <div class="herramientas__btns">
           <button type="button" class="chip" id="bQueridas" data-i18n="masQueridas">Más queridas</button>
-          <button type="button" class="chip" id="bRevolver" data-i18n="revolver">Revolver</button>
-          <button type="button" class="chip" id="bHora" data-i18n="porHora">⇅ Por hora</button>
+          <button type="button" class="chip chip--vermas" id="bVerMas">
+            <img src="img/corazon.svg" width="18" height="18" alt="">
+            <span data-i18n="verMas">Ver más</span>
+          </button>
         </div>
       </div>
       <div class="tablero" id="tablero">
         <img class="tablero__fondo oculto" id="tableroFondo" alt="" aria-hidden="true">
       </div>
-      <button type="button" class="ver-mas" id="bVerMas">
-        <img src="img/corazon.svg" width="24" height="24" alt="">
-        <span data-i18n="verMas">Ver más</span>
-      </button>
       <p class="album__total" id="total"></p>
     </div>
 

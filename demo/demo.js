@@ -60,7 +60,7 @@
 
   // ---------- servidor simulado ----------
   P.configurado = true;
-  P.evento = async () => Object.assign({}, EV, { mostrarTodas: leer('todas', true), fotoPrincipal: leer('principal', BASE[0].id), fondoMomentos: leer('fondo', BASE[0].id) });
+  P.evento = async () => Object.assign({}, EV, { mostrarTodas: leer('todas', true), fotoPrincipal: leer('principal', BASE[0].id), fondoMomentos: leer('fondo', BASE[0].id), opacidadFondo: leer('nivel', 85) });
   P.get = async (accion) => {
     await P.esperar(250);
     if (accion === 'evento') return { ok: true, evento: await P.evento() };
@@ -93,7 +93,7 @@
     if (d.accion === 'proyector') return { ok: true, archivos: todas().filter((f) => f.estado === 'visible').map(publico), reacciones: reacciones() };
     if (d.accion === 'admin') return { ok: true, archivos: todas(), mensajes: mensajes(), reacciones: reacciones(), carpetaUrl: '#', hojaUrl: '#', evento: await P.evento() };
     if (d.accion === 'subirFondo') { const id = 'fondo' + Date.now(); escribir('fondoImg', { id, img: await achicar(d.base64, d.tipo) }); escribir('fondo', id); return { ok: true, id }; }
-    if (d.accion === 'ajuste') { if (d.nombre === 'fondoMomentos') { escribir('fondo', String(d.valor || '')); return { ok: true }; } if (d.nombre === 'fotoPrincipal') escribir('principal', String(d.valor || '')); else escribir('todas', !!d.valor); return { ok: true }; }
+    if (d.accion === 'ajuste') { if (d.nombre === 'fondoMomentos') { escribir('fondo', String(d.valor || '')); return { ok: true }; } if (d.nombre === 'opacidadFondo') { escribir('nivel', Number(d.valor) || 85); return { ok: true }; } if (d.nombre === 'fotoPrincipal') escribir('principal', String(d.valor || '')); else escribir('todas', !!d.valor); return { ok: true }; }
     if (d.accion === 'moderar') { const m = moderacion(); m[d.id] = d.estado; escribir('moderacion', m); return { ok: true }; }
     if (d.accion === 'borrar') { const m = moderacion(); m[d.id] = 'borrada'; escribir('moderacion', m); if (leer('principal', '') === d.id) escribir('principal', ''); return { ok: true }; }
     if (d.accion === 'borrarMensaje') { escribir('mensajes', mensajes().filter((y) => y.id !== d.id)); return { ok: true }; }

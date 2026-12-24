@@ -171,19 +171,12 @@
   // ---------- Botones ----------
   $('#bQueridas').onclick = () => { vista = vista === 'queridas' ? 'tanda' : 'queridas'; flotando = true; pintar(); };
   // Revolver: las mismas fotos cambian de lugar
-  $('#bRevolver').onclick = () => {
-    if (vista === 'queridas') { vista = 'tanda'; pintar(); return; }
-    flotando = true;
-    acomodar('suelto');
-  };
-  // Ver más: se van las que están y llegan otras que ya se tomaron (así el tablero no se satura)
   $('#bVerMas').onclick = () => {
     if (vista === 'queridas') vista = 'tanda';
     flotando = true;
     $$('.polaroid', tablero).forEach((el) => { el.classList.add('sale'); el.style.transform += ' translateY(40px) scale(.8)'; });
     setTimeout(() => { pagina++; pintar(); tablero.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 420);
   };
-  $('#bHora').onclick = () => { flotando = false; acomodar('hora'); };
   let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => aplicar(), 120); });
 
   document.addEventListener('reaccion', (e) => {
@@ -233,6 +226,7 @@
     if (EV.reacciones && EV.reacciones.length) REAC.lista = EV.reacciones;
     if (EV.fondoMomentos) {   // foto de la quinceañera de fondo (se elige en el panel)
       const f = $('#tableroFondo');
+      $('#tablero').style.setProperty('--nivel', (EV.opacidadFondo == null ? 85 : EV.opacidadFondo) / 100);
       f.onload = () => f.classList.remove('oculto');
       PLUS.foto(f, EV.fondoMomentos, 1000);
     }

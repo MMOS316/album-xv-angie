@@ -1,6 +1,6 @@
 // =========================================================
 // FRASES · la dedicatoria y los mensajes de los invitados van pasando solos
-// cada 8 s; con ‹ › o deslizando se adelantan o regresan.
+// cada 4 s; con ‹ › o deslizando se adelantan o regresan.
 // =========================================================
 (function () {
   const { $ } = PLUS;
@@ -41,7 +41,7 @@
 
   $('#frasePrev').onclick = () => pasar(-1, true);
   $('#fraseNext').onclick = () => pasar(1, true);
-  setInterval(() => { if (Date.now() > pausaHasta && !document.hidden) pasar(1, false); }, 8000);
+  setInterval(() => { if (Date.now() > pausaHasta && !document.hidden) pasar(1, false); }, 4000);
 
   let x0 = null;
   $('#frases').addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });

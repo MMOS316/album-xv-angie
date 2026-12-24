@@ -67,3 +67,6 @@
 .visor .idioma { width: auto; height: auto; gap: 6px; padding: 0; background: transparent; border: 0; }
 .visor .idioma__op { flex: none; height: 38px; padding: 0 14px; border-radius: 999px; background: transparent; color: #fff; border: 1px solid rgba(233,207,152,.45); }
 .visor .idioma__op.activo { background: var(--oro-claro); color: var(--noche); border-color: var(--oro-claro); font-weight: 700; }
+/* Letra Great Vibes sin recortes */
+.visor__titulo { line-height: 1.3; padding: 2px 4px 6px 2px; }
+.visor__pie { top: 336px; left: 6px; right: 6px; padding: 0 10px; line-height: 50px; height: 54px; }
