@@ -133,7 +133,7 @@
     $('#listoTexto').textContent = I18N.t('listoTexto', { n: ok.length, nombre: EV ? EV.nombre : '' });
     const fotos = $('#listoFotos');
     fotos.innerHTML = '';
-    ok.filter((r) => r.item.url).slice(0, 3).forEach((r) => { const im = document.createElement('img'); im.src = r.item.url; im.alt = ''; fotos.appendChild(im); });
+    ok.filter((r) => r.item.url).slice(0, 3).forEach((r) => { const im = document.createElement('img'); im.onerror = () => im.remove(); im.src = r.item.url; im.alt = ''; fotos.appendChild(im); });
     $('#listoParcial').classList.toggle('oculto', !mal.length);
     $('#bReintentar').classList.toggle('oculto', !mal.length);
     $('#bVerAlbum').classList.toggle('oculto', !!mal.length);

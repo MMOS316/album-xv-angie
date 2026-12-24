@@ -56,3 +56,41 @@
   .elevador__cabina, .recorrido__progreso { transition: none; }
   .flash.dispara { animation: none; }
 }
+
+/* =========================================================
+   Estilo "Marfil + noche" en "Tu foto va subiendo"
+   ========================================================= */
+.invitados .subida__opcion { border-radius: 14px; border: 1px solid var(--borde-m); background: var(--papel-m); }
+.invitados .subida__opcion span { font: 600 12px var(--f-texto); color: var(--noche); }
+.invitados .subida__opcion.elegida { background: var(--noche); border: 1.5px solid var(--oro); }
+.invitados .subida__opcion.elegida span { color: var(--oro-claro); }
+
+.invitados .subida__titulo { top: 114px; font: 400 40px/1.2 var(--f-vibes); color: var(--verde-m); }
+.invitados .subida__origen { top: 164px; font: 600 10px var(--f-texto); letter-spacing: 2.5px; text-transform: uppercase; color: var(--oro-osc); }
+
+.invitados .elevador { background: #f9f5ec; border-color: var(--borde-m); border-radius: 16px; }
+.invitados .elevador__cabina { border: 1.5px solid var(--oro); border-radius: 50%; box-shadow: 0 4px 10px rgba(60, 45, 25, .18); }
+.invitados .elevador__cabina img { width: 34px; height: 34px; }
+.invitados .escala { font: 500 10px var(--f-texto); color: var(--oro-osc); }
+.invitados .recorrido { background: #efe6d3; }
+.invitados .recorrido__progreso { background: linear-gradient(0deg, var(--noche), var(--oro)); }
+
+.invitados .subida__porcentaje { top: 238px; font: 600 54px var(--f-titulo); color: var(--noche); }
+.invitados .subida__completado { top: 304px; font: 600 10px var(--f-texto); letter-spacing: 2.5px; text-transform: uppercase; color: var(--oro-osc); }
+.invitados .subida__estado { font: 500 14px var(--f-texto); color: var(--noche); }
+
+.invitados .subida__archivo { border-radius: 12px; background: #f9f5ec; border: 1px solid var(--borde-m); }
+.invitados .subida__archivo-nombre { font: 500 12px var(--f-texto); color: #1f3b3f; }
+.invitados .subida__archivo-num { font: 400 10px var(--f-texto); color: var(--oro-osc); }
+.invitados .subida__mini-video { background: #eee6d6; color: var(--noche); }
+.invitados .subida__opcion img { background: #fff; border-radius: 50%; padding: 4px; width: 36px; height: 36px; margin-top: 2px; }
+.invitados .subida__opcion span { margin-top: 8px; }
+.invitados .subida__titulo { white-space: nowrap; }
+@media (max-width: 374px) {
+  .invitados .subida__titulo { font-size: 32px; }
+  .invitados .escala { left: 4px; }
+  .invitados .elevador { left: 42px; }
+  .invitados .recorrido { left: 130px; }
+  .invitados .subida__porcentaje { left: 152px; font-size: 44px; }
+  .invitados .subida__completado { left: 156px; }
+}

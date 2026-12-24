@@ -137,3 +137,14 @@ body.invitados {
 .invitados .listo__titulo { font: 400 46px/1.1 var(--f-vibes); color: #0b5a62; }
 .invitados .foto-fila { background: #f9f5ec; border-color: var(--borde-m); border-radius: 12px; }
 .invitados .foto-fila__campo { border-color: var(--borde-m); }
+/* ¡Listo! con el mismo estilo */
+.invitados .listo__check { background: var(--noche); color: var(--oro-claro); box-shadow: 0 0 0 2px var(--oro), 0 0 0 8px rgba(201,173,116,.2); }
+.invitados .listo__texto { font-family: var(--f-texto); color: #1f3b3f; }
+.invitados .revisa__sub { font-family: var(--f-texto); color: #6e6a5e; }
+/* ¡Listo! centrado: sin hueco cuando no hay miniaturas */
+.invitados .listo { display: flex; flex-direction: column; align-items: center; padding: 28px 22px 24px; }
+.invitados .listo .btn { width: 100%; }
+.invitados .listo__fotos { margin: 0 0 24px; }
+.invitados .listo__fotos:empty { display: none; }
+.invitados .listo__texto { margin-bottom: 22px; }
+.invitados .listo__titulo { margin-top: 18px; }
