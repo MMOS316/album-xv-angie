@@ -142,6 +142,14 @@
 
   // ---------- Botones ----------
   // Botón redondo: cámara para foto · píldora: cámara para video (Android no deja las dos en un mismo botón)
+  // En iPhone/iPad un solo botón abre la cámara con Foto y Video; en Android van separados
+  const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (esIOS) {
+    $('#fCamara').setAttribute('accept', 'image/*,video/*');
+    const etq = $('#bCamara span[data-i18n]');
+    etq.dataset.i18n = 'tomaFotoVideo'; etq.textContent = I18N.t('tomaFotoVideo');
+    $('#bVideo').classList.add('oculto');
+  }
   $('#bCamara').onclick = () => $('#fCamara').click();
   $('#bVideo').onclick = () => $('#fVideo').click();
   $('#bGaleria').onclick = () => $('#fGaleria').click();
