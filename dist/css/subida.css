@@ -97,3 +97,11 @@
 /* Sin los dos botones de arriba: todo sube y la tarjeta es más corta */
 .invitados .subida { height: 404px; }
 .invitados .subida > * { margin-top: -96px; }
+/* Aviso: no cerrar mientras sube */
+.invitados .subida { height: 476px; }
+.subida__aviso {
+  position: absolute; left: 20px; right: 20px; top: 498px; display: flex; align-items: center; gap: 10px;
+  margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--noche); color: #fff;
+  font: 500 12px/1.4 var(--f-texto);
+}
+.subida__aviso svg { color: var(--oro-claro); flex: none; }

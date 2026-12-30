@@ -96,8 +96,21 @@
     ultimoAvance = avance;
   }
 
+  // Mientras sube: la pantalla no se apaga y, si intentan salir, el navegador pregunta antes
+  let subiendo = false, candado = null;
+  const avisoSalir = (e) => { if (subiendo) { e.preventDefault(); e.returnValue = ''; } };
+  window.addEventListener('beforeunload', avisoSalir);
+  async function pantallaEncendida(si) {
+    try {
+      if (si && 'wakeLock' in navigator) candado = await navigator.wakeLock.request('screen');
+      else if (!si && candado) { await candado.release(); candado = null; }
+    } catch (e) { /* el navegador no lo permite: no pasa nada */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (subiendo && !document.hidden) pantallaEncendida(true); });
+
   async function subir(items) {
     ultimoAvance = 0;
+    subiendo = true; pantallaEncendida(true);
     mostrar('pasoSubida');
     pintarSubida(0, { i: 0, n: items.length, fase: 'preparando', item: items[0] });
     const res = await SUBIDA.ejecutar(items, {
@@ -106,6 +119,7 @@
       maxVideoMB: (EV && EV.maxVideoMB) || 30,
       alAvanzar: pintarSubida,
     });
+    subiendo = false; pantallaEncendida(false);
     await PLUS.esperar(900);
     terminar(res);
   }
